@@ -1,0 +1,99 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{parskip}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{makecell}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+% Set the maximum depth to a larger number (e.g., 9)
+\setlistdepth{9}
+\renewlist{itemize}{itemize}{9}
+
+% Define bullet symbols for the newly allowed levels
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[itemize,2]{label=$\circ$}
+\setlist[itemize,3]{label=$\star$}
+\setlist[itemize,4]{label=$\cdot$}
+\setlist[itemize,5]{label=$\bullet$}
+\setlist[itemize,6]{label=$\circ$}
+\setlist[itemize,7]{label=$\star$}
+\setlist[itemize,8]{label=$\cdot$}
+\setlist[itemize,9]{label=$\bullet$}
+
+% --------------------- Comandos para pie de página ---------------------
+\usepackage[backend=biber, bibstyle=apa, citestyle=numeric]{biblatex}
+\usepackage{csquotes}
+%\addbibresource{referencias.bib}
+%\usepackage{hyperref}
+%\usepackage{url}
+
+%\makeatletter
+%\g@addto@macro{\UrlBreaks}{\UrlOrds}
+%\makeatother
+
+%\renewcommand{\footnoterule}{%
+%  \kern -3pt                         % Espacio vertical sobre la línea
+%  \hrule width \textwidth height 0.4pt % Ancho total de la página y grosor
+%  \kern 2.6pt                        % Espacio vertical debajo de la línea
+%}
+% -----------------------------------------------------------------------
+\addbibresource{referencias.bib}
+\geometry{letterpaper, margin=2.5cm}
+\setlength{\parskip}{1em}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}
+    % Logos
+    \begin{minipage}{0.3\textwidth}
+        \includegraphics[width=0.8\linewidth]{imagenes/UNAM_Logo.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.4\textwidth}
+        \begin{center}
+            \textbf{\Large Universidad Nacional Autónoma de México}\\[0.2cm]
+            \textbf{Facultad de Ciencias}\\[0.2cm]
+        \textbf{Bases de Datos}
+        \end{center}
+    \end{minipage}\hfill
+    \begin{minipage}{0.3\textwidth}
+        \includegraphics[width=0.8\linewidth]{imagenes/Logo_FC.png}
+    \end{minipage}
+    \vspace{3cm}
+    \textbf{\large Tarea 4}\\
+    Licenciatura en Ciencias de la Computación\\
+    Profesor: Gerardo Avilés Rosas \\
+    \vspace{2cm}
+    \textbf{Integrantes: }\\
+    Cisneros Tenorio Diego Alexander\\
+    Nuñez Ruiz José Manuel \\
+    Olmos Ortiz Andrea Lucia\\
+    Reynoso Ascencio Alexa \\
+    Vega Navas Saúl \\
+    \vspace{2cm}
+    \textbf{Fecha de entrega: } 30 de Octubre del 2026
+    \vfill
+\end{center}
+\end{titlepage}
+\tableofcontents
+% Preguntas
+ \include{preguntas/1.tex}
+ \include{preguntas/2.tex}
+ \include{preguntas/3.tex}
+ \include{preguntas/4.tex}
+ \include{preguntas/5.tex}
+ \include{preguntas/6.tex}
+ \include{preguntas/7.tex}
+ \include{preguntas/8.tex}
+ \include{preguntas/9.tex}
+ \include{preguntas/10.tex}
+ %\nocite{*} 
+%\printbibliography[title={Referencias}]
+
+\end{document}
