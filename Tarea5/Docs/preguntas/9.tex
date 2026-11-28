@@ -21,7 +21,9 @@
     \end{align*}
     
 
-    \item \textbf{Normaliza de acuerdo con la 4NF.} Dividiendo $R$ con la violación $AB \twoheadrightarrow C$, tenemos:
+  \item \textbf{Normaliza de acuerdo con la 4NF.}
+
+    Dividiendo $R$ con la violación $AB \twoheadrightarrow C$, tenemos:
     \begin{itemize}
         \item $R_1(A, B, C)$ con $\{AB \twoheadrightarrow C\}$. En $R_1$, notemos que $AB$ y $C$ son todos los atributos de la relación, por lo que la DMV $AB \twoheadrightarrow C$ es trivial. Así, $R_1$ ya está normalizada en 4NF.
         \item $R_2(A, B, D)$ con $\{B \rightarrow D\}$. En $R_2$, notemos que $\{B\}^+ = \{BD\}$, por lo que $B$ no es superllave para $R_2$ y entonces $B \rightarrow D$ es violación. Dividiendo $R_2$, tenemos:
@@ -42,7 +44,9 @@
 \noindent\textbf{b. $R(A, B, C, D, E)$ con $DMV = \{A \twoheadrightarrow B, AB \rightarrow C, A \rightarrow D, AB \rightarrow E\}$}
 
 \begin{itemize}
-    \item \textbf{Encuentra todas las violaciones a la 4NF.} Comencemos buscando una llave para $R$. Veamos las cerraduras:
+\item \textbf{Encuentra todas las violaciones a la 4NF.}
+
+  Comencemos buscando una llave para $R$. Veamos las cerraduras:
     \begin{align*}
         \{AB\}^+ &= \{ABCDE\} \\
         \{A\}^+ &= \{AD\}
