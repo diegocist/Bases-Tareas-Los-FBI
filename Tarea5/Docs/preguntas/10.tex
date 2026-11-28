@@ -1,0 +1,104 @@
+\section*{Ejercicio 10}
+\addcontentsline{toc}{section}{Ejercicio 10}
+\textbf{Se tiene la siguiente relación:}
+\begin{gather*}
+\boldsymbol{R(idEnfermo, idCirujano, fechaCirug\acute{\imath}a, nombreEnfermo, direcci\acute{o}nEnfermo, nombreCirujano,} \\
+\boldsymbol{nombreCirug\acute{\imath}a, medicinaSuministrada, efectosSecundarios)}
+\end{gather*}
+
+Primero renombremos los atributos de $R$ para trabajar de forma más cómoda:
+\begin{itemize}
+    \item \texttt{idEnfermo} = \texttt{iE}
+    \item \texttt{idCirujano} = \texttt{iC}
+    \item \texttt{fechaCirugía} = \texttt{fCg}
+    \item \texttt{nombreEnfermo} = \texttt{nE}
+    \item \texttt{direcciónEnfermo} = \texttt{dE}
+    \item \texttt{nombreCirujano} = \texttt{nC}
+    \item \texttt{nombreCirugía} = \texttt{nCg}
+    \item \texttt{medicinaSuministrada} = \texttt{mS}
+    \item \texttt{efectosSecundarios} = \texttt{eS}
+\end{itemize}
+
+Así que la relación queda como $R(\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{nE}, \texttt{dE}, \texttt{nC}, \texttt{nCg}, \texttt{mS}, \texttt{eS})$. Ya que ahora cada atributo tiene más de una letra, en vez de escribir las DF como $AB \rightarrow C$ lo haré como $\{A, B\} \rightarrow \{C\}$, especialmente para las DF que tienen más de un atributo en algún lado.
+
+\textbf{a) Traducción de las restricciones dadas a dependencias:}
+\begin{itemize}
+    \item \textbf{Restricción de la medicina después de la operación:}
+    \begin{center}
+    $\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{mS}\}$
+    \end{center}
+    Considero que no es necesario agregar algo más en la izquierda, pues no modelo que un paciente pueda necesitar más de una cirugía en un mismo día; es decir, con el enfermo y la fecha de la cirugía ya queda identificada la operación y, por lo tanto, la única medicina que se le suministra después de ella.
+
+    \item \textbf{Restricción de los efectos secundarios:}
+    \begin{center}
+    $\{\texttt{mS}\} \rightarrow \{\texttt{eS}\}$
+    \end{center}
+    Como el enunciado indica que los efectos secundarios dependen sólo de la medicina suministrada, el único determinante en el lado izquierdo es \texttt{mS}. Además, no es multivaluada pues se habla de a lo más un efecto secundario por medicamento, así que a cada medicina le corresponde como máximo un valor en \texttt{eS}.
+\end{itemize}
+
+\textbf{b) Restricciones adicionales y su traducción:}
+\begin{itemize}
+    \item \textbf{Un enfermo tiene un único nombre:} Cada identificador de enfermo corresponde a una sola persona, por lo que determina de manera única su nombre.
+    \begin{center}
+    $\{\texttt{iE}\} \rightarrow \{\texttt{nE}\}$
+    \end{center}
+
+    \item \textbf{Un cirujano tiene un único nombre:} De forma análoga, cada identificador de cirujano corresponde a un único médico, así que determina de forma única su nombre.
+    \begin{center}
+    $\{\texttt{iC}\} \rightarrow \{\texttt{nC}\}$
+    \end{center}
+
+    \item \textbf{En una misma fecha, un enfermo tiene a lo más una cirugía, realizada por un cirujano responsable y con un tipo de cirugía específico:} Siendo consistentes con el inciso a) (donde no se modela más de una operación al día para un mismo paciente), dados el enfermo y la fecha de cirugía quedan determinados tanto el cirujano a cargo como el nombre de la cirugía.
+    \begin{center}
+    $\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}\}$
+    \end{center}
+    Esto es, al juntarla con $\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{mS}\}$ del inciso a), tenemos $\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\}$.
+
+    \item \textbf{Un enfermo puede tener registradas varias direcciones, independientemente de sus cirugías, médicos o medicamentos:} En un hospital tiene sentido que un paciente registre más de una dirección (por ejemplo, domicilio particular y un domicilio de contacto) y que estas dependan únicamente del enfermo, es decir, son completamente independientes de las fechas en que se opera, quién lo opera, qué cirugía le hacen o qué medicina recibe. Por eso tiene sentido modelarla como una dependencia multivaluada y además no rompe ninguna de las reglas anteriores, pues \texttt{dE} no está determinado funcionalmente por \texttt{iE} ni determina a ningún otro atributo de $R$.
+    \begin{center}
+    $\{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}$
+    \end{center}
+\end{itemize}
+
+\textbf{c) Normalización a la Cuarta Forma Normal (4NF):}
+
+Sea $R(\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{nE}, \texttt{dE}, \texttt{nC}, \texttt{nCg}, \texttt{mS}, \texttt{eS})$ y el conjunto de dependencias (DF y DMV):
+\begin{center}
+$F = \{\{\texttt{mS}\} \rightarrow \{\texttt{eS}\},\ \{\texttt{iE}\} \rightarrow \{\texttt{nE}\},\ \{\texttt{iC}\} \rightarrow \{\texttt{nC}\},$ \\
+$\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\},\ \{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}\}$
+\end{center}
+
+Primero buscamos una llave de $R$. Notemos que \texttt{fCg}, \texttt{iE} y \texttt{dE} nunca aparecen en el lado derecho de ninguna dependencia funcional, así que toda llave debe contenerlos. Calculemos su cerradura: iniciamos con $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}$; por $\{\texttt{iE}\} \rightarrow \{\texttt{nE}\}$ agregamos \texttt{nE}; por $\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\}$ agregamos \texttt{iC}, \texttt{nCg} y \texttt{mS}; finalmente, por $\{\texttt{iC}\} \rightarrow \{\texttt{nC}\}$ agregamos \texttt{nC} y por $\{\texttt{mS}\} \rightarrow \{\texttt{eS}\}$ agregamos \texttt{eS}. Así que $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}^+ = \{\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{nE}, \texttt{dE}, \texttt{nC}, \texttt{nCg}, \texttt{mS}, \texttt{eS}\}$, por lo que una llave de $R$ es $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}$. Como ninguno de los lados izquierdos en $F$ ($\{\texttt{iE}\}$, $\{\texttt{iC}\}$, $\{\texttt{mS}\}$ y $\{\texttt{fCg}, \texttt{iE}\}$) es superllave de $R$ y la dependencia multivaluada NO es trivial, todas las dependencias de $F$ son una violación a la 4NF.
+
+Empezamos con $\{\texttt{iE}\} \rightarrow \{\texttt{nE}\}$ como violación a la 4NF en $R$ y hacemos la división:
+\begin{itemize}
+    \item $R_1(\texttt{iE}, \texttt{nE})$ con $F_1 = \{\{\texttt{iE}\} \rightarrow \{\texttt{nE}\}\}$ y llave $\{\texttt{iE}\}$. Como $\{\texttt{iE}\}$ es superllave, $R_1$ ya está en 4NF.
+    \item $R_2(\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{dE}, \texttt{nC}, \texttt{nCg}, \texttt{mS}, \texttt{eS})$ con llave $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}$ y $F_2 = \{\{\texttt{iC}\} \rightarrow \{\texttt{nC}\},\ \{\texttt{mS}\} \rightarrow \{\texttt{eS}\},\ \{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\},\ \{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}\}$.
+\end{itemize}
+
+Después, como aún no está en 4NF la relación $R_2$ debido a la violación $\{\texttt{iC}\} \rightarrow \{\texttt{nC}\}$, hacemos la siguiente división:
+\begin{itemize}
+    \item $R_3(\texttt{iC}, \texttt{nC})$ con $F_3 = \{\{\texttt{iC}\} \rightarrow \{\texttt{nC}\}\}$ y llave $\{\texttt{iC}\}$. Ya está en 4NF.
+    \item $R_4(\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{dE}, \texttt{nCg}, \texttt{mS}, \texttt{eS})$ con llave $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}$ y $F_4 = \{\{\texttt{mS}\} \rightarrow \{\texttt{eS}\},\ \{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\},\ \{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}\}$.
+\end{itemize}
+
+Como aún no está en 4NF la relación $R_4$ porque presenta la violación $\{\texttt{mS}\} \rightarrow \{\texttt{eS}\}$, la dividimos de nuevo:
+\begin{itemize}
+    \item $R_5(\texttt{mS}, \texttt{eS})$ con $F_5 = \{\{\texttt{mS}\} \rightarrow \{\texttt{eS}\}\}$ y llave $\{\texttt{mS}\}$. Ya está en 4NF.
+    \item $R_6(\texttt{iE}, \texttt{iC}, \texttt{fCg}, \texttt{dE}, \texttt{nCg}, \texttt{mS})$ con llave $\{\texttt{fCg}, \texttt{iE}, \texttt{dE}\}$ y $F_6 = \{\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\},\ \{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}\}$.
+\end{itemize}
+
+Para terminar, en $R_6$ tenemos $\{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\}$ como violación a la 4NF (pues $\{\texttt{iE}\}$ no es superllave de $R_6$), así que hacemos la última división:
+\begin{itemize}
+    \item $R_7(\texttt{iE}, \texttt{dE})$ con $F_7 = \{\{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\},\ \{\texttt{iE}, \texttt{dE}\} \rightarrow \{\texttt{iE}, \texttt{dE}\}\}$ (donde la DMV ya es trivial en $R_7$ y se incluye la DF trivial) y llave $\{\texttt{iE}, \texttt{dE}\}$. Ya está en 4NF.
+    \item $R_8(\texttt{iE}, \texttt{fCg}, \texttt{iC}, \texttt{nCg}, \texttt{mS})$ con $F_8 = \{\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\}\}$ y llave $\{\texttt{fCg}, \texttt{iE}\}$. Como el lado izquierdo de la única dependencia ya es superllave de $R_8$ y ya no quedan DMV no triviales, $R_8$ ya está en 4NF.
+\end{itemize}
+
+Finalmente, notemos que no se pierde ninguna DF y además se conserva el \texttt{join} sin pérdida. Por lo tanto, el esquema final en \textbf{4NF} queda conformado por:
+\begin{itemize}
+    \item $R_1(\texttt{iE}, \texttt{nE})$, con llave $\{\texttt{iE}\}$ y $F_1 = \{\{\texttt{iE}\} \rightarrow \{\texttt{nE}\}\}$.
+    \item $R_3(\texttt{iC}, \texttt{nC})$, con llave $\{\texttt{iC}\}$ y $F_3 = \{\{\texttt{iC}\} \rightarrow \{\texttt{nC}\}\}$.
+    \item $R_5(\texttt{mS}, \texttt{eS})$, con llave $\{\texttt{mS}\}$ y $F_5 = \{\{\texttt{mS}\} \rightarrow \{\texttt{eS}\}\}$.
+    \item $R_7(\texttt{iE}, \texttt{dE})$, con llave $\{\texttt{iE}, \texttt{dE}\}$ y $F_7 = \{\{\texttt{iE}\} \twoheadrightarrow \{\texttt{dE}\},\ \{\texttt{iE}, \texttt{dE}\} \rightarrow \{\texttt{iE}, \texttt{dE}\}\}$.
+    \item $R_8(\texttt{iE}, \texttt{fCg}, \texttt{iC}, \texttt{nCg}, \texttt{mS})$, con llave $\{\texttt{fCg}, \texttt{iE}\}$ y $F_8 = \{\{\texttt{fCg}, \texttt{iE}\} \rightarrow \{\texttt{iC}, \texttt{nCg}, \texttt{mS}\}\}$.
+\end{itemize}

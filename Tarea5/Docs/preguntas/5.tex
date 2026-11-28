@@ -1,0 +1,22 @@
+\section*{Ejercicio 5}
+\addcontentsline{toc}{section}{Ejercicio 5}
+
+\textbf{Dada una relación $R(A, B, C, D, E, G)$ y el siguiente conjunto de dependencias funcionales:}
+\begin{center}
+$\boldsymbol{F = \{AB \rightarrow C,\ BC \rightarrow D,\ D \rightarrow EG,\ CG \rightarrow BD,\ C \rightarrow A,\ ACD \rightarrow B,\ BE \rightarrow C,\ CE \rightarrow AG\}}$
+\end{center}
+
+\textbf{Para las siguientes sentencias, determina si son verdaderas o falsas. Para aquellas sentencias que resulten falsas, deberás explicar por qué consideras que no se cumplen:}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}p{3.2cm}|c|X|}
+\hline
+\textbf{No.} & \textbf{Afirmación} & \textbf{V / F} & \textbf{Justificación} \\ \hline
+1 & $\{BC\}^+ = \{ADEG\}$ & \textbf{Falso} & Veamos cuál es la cerradura de $\{BC\}$ paso a paso. Iniciamos con $\{BC\}^+ = \{BC\}$; por $BC \rightarrow D$ agregamos $D$, es decir $\{BCD\}$; por $D \rightarrow EG$ agregamos $E$ y $G$, quedando $\{BCDEG\}$; finalmente, por $C \rightarrow A$ agregamos $A$. Así que $\{BC\}^+ = \{BCDEGA\}$, y efectivamente no coincide con lo dicho. \\ \hline
+2 & $\{BC\}$ es llave de $R$ & \textbf{Verdadero} & En efecto $\{BC\}$ es llave; como se verificó en el inciso pasado, su cerradura contiene todos los atributos de $R$. Además, si revisamos sus subconjuntos propios, $\{B\}^+ = \{B\}$ y $\{C\}^+ = \{CA\}$, así que ninguno alcanza a todo $R$, esto es, $\{BC\}$ es irreducible. \\ \hline
+3 & $\{AC\}^+ = \{AC\}$ & \textbf{Verdadero} & Al calcular su cerradura tenemos $\{AC\}^+ = \{AC\}$. Efectivamente, la única DF de $F$ que utiliza únicamente $A$, $C$ o $AC$ en el lado izquierdo es $C \rightarrow A$, es decir, no aumenta su cerradura pues $A$ ya estaba incluido. \\ \hline
+4 & $\{ABC\}$ es superllave de $R$ & \textbf{Verdadero} & $\{ABC\}$ efectivamente es superllave pues contiene a $\{BC\}$, que se sabe por el inciso 1 que alcanza todos los atributos de $R$, por lo que $\{ABC\}$ lo hace trivialmente (esto es, $\{ABC\}^+ = \{ABCDEG\}$). \\ \hline
+5 & $\{ABC\}$ es llave candidata de $R$ & \textbf{Falso} & No puede ser llave candidata pues $\{ABC\}$ sin $A$, es decir $\{BC\}$, ya es llave, por lo que $\{ABC\}$ no satisface la propiedad de irreductibilidad y no es llave candidata. \\ \hline
+6 & $\{BC\}$ es la única llave candidata de $R$ & \textbf{Falso} & Calculemos la cerradura de $\{CG\}$: iniciamos con $\{CG\}$; por $CG \rightarrow BD$ obtenemos $\{CGBD\}$; por $C \rightarrow A$ agregamos $A$ y por $D \rightarrow EG$ agregamos $E$, así que $\{CG\}^+ = \{CGBDAE\}$. Entonces $\{CG\}$ también satisface ser llave para $R$, pues su cerradura alcanza todos sus atributos; además, $\{CG\}$ es irreducible, esto es, ni $\{C\}$ (con $\{C\}^+ = \{CA\}$) ni $\{G\}$ (con $\{G\}^+ = \{G\}$) son llaves. Por lo que $\{BC\}$ no es la única llave candidata. \\ \hline
+\end{tabularx}
+\end{center}
