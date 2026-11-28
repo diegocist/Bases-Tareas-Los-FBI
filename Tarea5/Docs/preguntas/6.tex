@@ -1,0 +1,58 @@
+\section*{6. Examina el formulario de medicación del paciente correspondiente al caso de estudio del Hospital Wellmeadows que se muestra en la figura.}
+\addcontentsline{toc}{section}{6.}
+
+\subsection*{i. ¿Qué problemas consideras que puede haber al almacenar los datos de este formulario?}
+\addcontentsline{toc}{subsection}{i.}
+Las anomalías en la forma de guardar los datos se pueden presentar en las siguientes situaciones:
+\begin{itemize}
+    \item Dado que el registro de medicamentos depende de las medicaciones que los asignen, un medicamento nuevo en el inventario no puede ser registrado sino hasta que se suministre a algún paciente.
+    \item Al agregar una nueva medicación no solo se debe añadir el identificador de la medicina, sino también el nombre y descripción, lo que puede dar pie a inconsistencias en los datos del medicamento entre dos medicaciones que lo comparten.
+    \item Cambiar uno de los datos de un medicamento en la tabla no garantiza dicho cambio en otras medicaciones que también lo utilizan, dando lugar a anomalías.
+    \item Si un medicamento se ha asignado para una única medicación, si se elimina dicho registro entonces se pierde toda la información del medicamento.
+\end{itemize}
+
+
+\subsection*{ii. ¿Cuáles son las dependencias funcionales que cumplen en el formulario mostrado en la figura?}
+\addcontentsline{toc}{subsection}{ii.}
+Primero, se determinan todas las suposiciones bajo las que se sustentan las dependencias funcionales:
+\begin{enumerate}
+    \item El número de medicamento es un identificador único, por lo que permite determinar el resto de sus atributos.
+    \item No se puede asignar dos veces la misma medicación a un paciente en un mismo día. Es por esto que, para un paciente y medicamento en particular, se pueden conocer las especificaciones de la medicación al saber qué día fue que esta comenzó.
+    \begin{itemize}
+        \item Ya que la medicación puede recetarse para un plazo indefinido de tiempo, la fecha de término puede no existir, por lo que no hay atributos funcionalmente dependientes definidos por esta última.
+    \end{itemize}
+\end{enumerate}
+
+Así, las dependencias funcionales formadas son, respectivamente a la suposición escrita: 
+\begin{enumerate}[nosep]
+    \item \textit{\{Drug\_Number\}$\rightarrow$\{Name, Description\}}
+    \item {\textit{\{Drug\_Number,Start\_Date\}$\rightarrow$\{Dosage,Method\_of\_Admin,Units\_per\_Day,Finish\_Date\}}}
+\end{enumerate}
+
+Con esto en mente, la relación se puede formalizar a segunda forma normal para minimizar la repetición de valores al eliminar las dependencias transitivas al tomar la 1era relación, pues la dependencia se da a solo una parte de la llave, y se hacer una partición:
+\begin{center}
+    \footnotesize{\textit{\{Drug\_Number, Name, Description, Dosage, Method\_of\_Admin, Units\_per\_Day, Start\_Date, Finish\_Date\}}}
+    
+    pasa a la forma \textit{$Drug=\{$\underline{Drug\_Number}, Name, Description\}},
+    \\ \textit{$Medication=\{$\underline{Drug\_Number},\underline{Start\_Date},Dosage,Method\_of\_Admin,Units\_per\_Day,Finish\_Date\}}
+\end{center}
+Por definición, esta nueva forma de organización también está en la Cuarta Forma Normal, y es más conveniente que la original porque suprime la posibilidad de que aparezcan las anomalías del primer punto:
+\begin{itemize}
+    \item Un medicamento puede agregarse a la tabla especializada sin depender de las prescripciones, por lo que tampoco se pierde su información si se eliminan registros en la tabla de prescripciones.
+    \item El nombre y descripción de una medicina solo se agregan una vez en la base de datos, por lo que también no se generan anomalías si uno de estos valores es modificado.
+\end{itemize}
+\subsection*{iii. ¿Cuál sería alguna llave para las relaciones planteadas?}
+\addcontentsline{toc}{subsection}{iii.}
+La llave es \textit{\{Drug\_Number,Start\_Date\}} pues, dadas las relaciones planteadas, se tiene que:
+\begin{center}
+    \begin{tabular}{l|l}
+        \textit{$\{$Drug\_Number,Start\_Date$\}+$}
+            \\ \textit{$=\{$Drug\_Number, Name, Description$\}$} & por 1era DF
+            \\$\ \ \ $ \textit{$\cup\ \{$Start\_Date$\}$}      
+            \\$\ \ \ $ \textit{$\cup\ \{$Dosage, Method\_of\_Admin, Units\_per\_Day, Finish\_Date$\}$}       & por 2nda DF            
+    \end{tabular}
+\end{center}
+i.e. determina a todos los atributos de la relación.
+\subsection*{iv. ¿Las relaciones planteadas cumplen con BCNF?}
+\addcontentsline{toc}{subsection}{iv.}
+Si bien, la división por tablas sí cumple con la normalización, las relaciones por sí mismas no lo cumplen en la tabla original: la segunda relación la cumple (ya que el lado izquierdo determina a toda la relación, por lo que es una superllave) pero la primera relación no, pues \textit{Drug\_Number} por sí mismo no es una superllave ya que el identificador de un medicamento no determina la fecha en la que se comienza o se termina de suministrar a un paciente.
