@@ -1,0 +1,134 @@
+
+\section*{Ejercicio 7}
+\addcontentsline{toc}{section}{Ejercicio 7}
+
+
+\textbf{Para cada uno de los esquemas que se muestran a continuación, con su respectivo conjunto de dependencias funcionales:}
+
+\textbf{Nota: Hay un ejercicio que no tiene inciso antes del inciso a. Para solucionar el ejercicio, asumimos que el ejercicio sin inciso tiene el inciso a y el inciso a tiene el inciso b.}
+
+\vspace{0.8em}
+\noindent\textbf{a. $R(A, B, C, D, E, F, G)$ con $F = \{AB \rightarrow C, AB \rightarrow F, A \rightarrow D, A \rightarrow E, B \rightarrow G\}$}
+
+
+\begin{itemize}
+    \item \textbf{Indica alguna llave candidata para la relación $R$.} 
+    
+    Para asignar la llave, veamos las cerraduras:
+    \begin{align*}
+        \{AB\}^+ &= \{ABCFDEG\} \\
+        \{A\}^+ &= \{ADE\} \\
+        \{B\}^+ &= \{BG\}
+    \end{align*}
+    Notemos que $AB$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata.
+
+    \item \textbf{Especifica todas las violaciones a la BCNF.} 
+    
+    Revisando las cerraduras anteriores, tenemos que:
+    \begin{align*}
+        AB \rightarrow C &\quad \text{no es violación} \\
+        AB \rightarrow F &\quad \text{no es violación} \\
+        A \rightarrow D &\quad \text{sí es violación} \\
+        A \rightarrow E &\quad \text{sí es violación} \\
+        B \rightarrow G &\quad \text{sí es violación}
+    \end{align*}
+
+    \item \textbf{Normaliza de acuerdo con BCNF, asegúrate de indicar cuáles son las relaciones resultantes con sus respectivas dependencias funcionales.} 
+    
+    Para normalizar:
+    \begin{itemize}
+        \item Comencemos tomando la DF $A \rightarrow D$. Dividiendo $R$, tenemos:
+        \begin{itemize}
+            \item $R_1(A, D, E)$ con $\{A \rightarrow D, A \rightarrow E\}$ y $\{A\}^+ = \{ADE\}$. Notemos que $A$ es una llave para $R_1$, y entonces sus DFs $A \rightarrow D$, $A \rightarrow E$ no son violaciones en $R_1$ y entonces $R_1$ está en BCNF.
+            \item $R_2(A, B, C, F, G)$ con $\{AB \rightarrow C, AB \rightarrow F, B \rightarrow G\}$. 
+            
+            Por otra parte, para $R_2$ tenemos las cerraduras:
+            \begin{align*}
+                \{AB\}^+ &= \{ABCFG\} \\
+                \{B\}^+ &= \{BG\}
+            \end{align*}
+            Y entonces, continuando con la llave $AB$:
+            \begin{align*}
+                AB \rightarrow C &\quad \text{no es violación} \\
+                AB \rightarrow F &\quad \text{no es violación} \\
+                B \rightarrow G &\quad \text{sí es violación}
+            \end{align*}
+            De este modo, tomamos a la violación $B \rightarrow G$ de $R_2$. Dividiendo $R_2$, tenemos:
+            \begin{itemize}
+                \item $R_3(B, G)$ con $\{B \rightarrow G\}$ y $\{B\}^+ = \{BG\}$. Dado que $B$ es una llave de $R_3$, tenemos que $B \rightarrow G$ no es violación de $R_3$ y entonces $R_3$ ya está en BCNF.
+                \item $R_4(A, B, C, F)$ con $\{AB \rightarrow C, AB \rightarrow F\}$. Además, para $R_4$, $\{AB\}^+ = \{ABCF\}$, por lo que $AB$ es llave en $R_4$ y $AB \rightarrow C$, $AB \rightarrow F$ tampoco son violaciones.
+            \end{itemize}
+        \end{itemize}
+        \item De lo anterior, tenemos la siguiente división de $R$:
+        \begin{itemize}
+            \item $R_1(A, D, E)$ con $\{A \rightarrow D, A \rightarrow E\}$
+            \item $R_3(B, G)$ con $\{B \rightarrow G\}$
+            \item $R_4(A, B, C, F)$ con $\{AB \rightarrow C, AB \rightarrow F\}$
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.8em}
+\noindent\textbf{b. $R(A, B, C, D, E, F)$ con $F = \{AB \rightarrow C, BC \rightarrow AD, D \rightarrow E, CF \rightarrow B\}$}
+
+\begin{itemize}
+    \item \textbf{Indica alguna llave candidata para la relación $R$.} 
+    
+    Para buscar la llave, veamos las cerraduras:
+    \begin{align*}
+        \{AB\}^+ &= \{ABCDE\} \\
+        \{BC\}^+ &= \{BCADE\} \\
+        \{D\}^+ &= \{DE\} \\
+        \{CF\}^+ &= \{CFBADE\}
+    \end{align*}
+    Notemos que $CF$ es una llave para $R$. Tomaremos a esta llave como llave candidata.
+
+    \item \textbf{Especifica todas las violaciones a la BCNF.} Revisando las cerraduras anteriores, tenemos:
+    \begin{align*}
+        AB \rightarrow C &\quad \text{es violación} \\
+        BC \rightarrow AD &\quad \text{es violación} \\
+        D \rightarrow E &\quad \text{es violación} \\
+        CF \rightarrow B &\quad \text{no es violación}
+    \end{align*}
+
+    \item \textbf{Normaliza de acuerdo con BCNF, asegúrate de indicar cuáles son las relaciones resultantes con sus respectivas dependencias funcionales.} 
+    
+    Para normalizar:
+    \begin{itemize}
+        \item Comencemos tomando $AB \rightarrow C$. Dividiendo $R$, tenemos:
+        \begin{itemize}
+            \item $R_1(A, B, C, D, E)$ con $\{AB \rightarrow C, BC \rightarrow AD, D \rightarrow E\}$ y $\{AB\}^+ = \{ABCDE\}$. Para $R_1$ tenemos las cerraduras:
+            \begin{align*}
+                \{AB\}^+ &= \{ABCDE\} \\
+                \{BC\}^+ &= \{BCADE\} \\
+                \{D\}^+ &= \{DE\}
+            \end{align*}
+            De modo que $AB$ y $BC$ son superllaves de $R_1$, por lo que:
+            \begin{align*}
+                AB \rightarrow C &\quad \text{no es violación} \\
+                BC \rightarrow AD &\quad \text{no es violación} \\
+                D \rightarrow E &\quad \text{sí es violación}
+            \end{align*}
+            Tomando la violación $D \rightarrow E$ y dividiendo $R_1$, tenemos:
+            \begin{itemize}
+                \item $R_3(D, E)$ con $\{D \rightarrow E\}$ y $\{D\}^+ = \{DE\}$. De modo que $D$ es llave de $R_3$ y no hay violaciones, por lo que $R_3$ está en BCNF.
+                \item $R_4(A, B, C, D)$ con $\{AB \rightarrow C, BC \rightarrow AD\}$. De $R_4$ tenemos las cerraduras:
+                \begin{align*}
+                    \{AB\}^+ &= \{ABCD\} \\
+                    \{BC\}^+ &= \{BCAD\}
+                \end{align*}
+                Dado que ambas son superllaves, entonces las DFs $AB \rightarrow C$ y $BC \rightarrow AD$ no son violación, por lo que $R_4$ ya está en BCNF.
+            \end{itemize}
+            \item $R_2(A, B, F)$ con la DF trivial $\{ABF \rightarrow ABF\}$. Notemos que $\{ABF\}^+ = \{ABF\}$ y entonces $ABF$ es superllave de $R_2$, por lo que no hay violaciones y $R_2$ ya está en BCNF.
+        \end{itemize}
+        \item De lo anterior tenemos la siguiente división de $R$ que cumple con la BCNF:
+        \begin{itemize}
+            \item $R_2(A, B, F)$ con la llave $ABF$
+            \item $R_3(D, E)$ con $\{D \rightarrow E\}$
+            \item $R_4(A, B, C, D)$ con $\{AB \rightarrow C, BC \rightarrow AD\}$
+        \end{itemize}
+        
+        Notemos que la DF $CF \rightarrow B$ se elimina con la primera partición de $R$.
+            
+    \end{itemize}
+\end{itemize}
