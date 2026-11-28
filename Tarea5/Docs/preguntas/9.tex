@@ -1,0 +1,87 @@
+\section*{Ejercicio 9}
+\addcontentsline{toc}{section}{Ejercicio 9}
+
+
+\textbf{Para cada uno de los esquemas que se muestran a continuación, con su respectivo conjunto de dependencias multivaluadas:}
+
+\vspace{0.8em}
+\noindent\textbf{a. $R(A, B, C, D)$ con $DMV = \{AB \twoheadrightarrow C, B \rightarrow D\}$}
+
+\begin{itemize}
+    \item \textbf{Encuentra todas las violaciones a la 4NF.}
+    
+    Busquemos una llave para $R$. Veamos la cerradura de $B$:
+    \[
+        \{B\}^+ = \{BD\}
+    \]
+    Entonces $BAC$ es una llave de $R$. De este modo, notemos que $AB \twoheadrightarrow C$ es no trivial y $AB$ no es superllave, además $B$ tampoco es superllave, por lo que: 
+    \begin{align*}
+        AB \twoheadrightarrow C &\quad \text{es una violación a la 4NF.}\\
+        B \rightarrow D &\quad \text{es una violación a la 4NF.}
+    \end{align*}
+    
+
+  \item \textbf{Normaliza de acuerdo con la 4NF.}
+
+    Dividiendo $R$ con la violación $AB \twoheadrightarrow C$, tenemos:
+    \begin{itemize}
+        \item $R_1(A, B, C)$ con $\{AB \twoheadrightarrow C\}$. En $R_1$, notemos que $AB$ y $C$ son todos los atributos de la relación, por lo que la DMV $AB \twoheadrightarrow C$ es trivial. Así, $R_1$ ya está normalizada en 4NF.
+        \item $R_2(A, B, D)$ con $\{B \rightarrow D\}$. En $R_2$, notemos que $\{B\}^+ = \{BD\}$, por lo que $B$ no es superllave para $R_2$ y entonces $B \rightarrow D$ es violación. Dividiendo $R_2$, tenemos:
+        \begin{itemize}
+            \item $R_3(B, D)$ con $\{B \rightarrow D\}$. Para $R_3$, tenemos que $\{B\}^+ = \{BD\}$ y entonces $B$ es una superllave de $R_3$. De este modo $R_3$ ya está en 4NF.
+            \item $R_4(A, B)$. Para $R_4$ no tenemos DF ni DMV, por lo que no hay violaciones y $R_4$ ya está en 4NF.
+        \end{itemize}
+        \item De lo anterior, tenemos la siguiente división de $R$:
+        \begin{itemize}
+            \item $R_1(A, B, C)$ con $\{AB \twoheadrightarrow C\}$
+            \item $R_3(B, D)$ con $\{B \rightarrow D\}$
+            \item $R_4(A, B)$
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.8em}
+\noindent\textbf{b. $R(A, B, C, D, E)$ con $DMV = \{A \twoheadrightarrow B, AB \rightarrow C, A \rightarrow D, AB \rightarrow E\}$}
+
+\begin{itemize}
+\item \textbf{Encuentra todas las violaciones a la 4NF.}
+
+  Comencemos buscando una llave para $R$. Veamos las cerraduras:
+    \begin{align*}
+        \{AB\}^+ &= \{ABCDE\} \\
+        \{A\}^+ &= \{AD\}
+    \end{align*}
+    De este modo, notemos que $AB$ es una superllave de $R$, pero $A$ no lo es, por lo que:
+    \begin{align*}
+        A \twoheadrightarrow B &\quad \text{es violación} \\
+        AB \rightarrow C &\quad \text{no es violación} \\
+        A \rightarrow D &\quad \text{es violación} \\
+        AB \rightarrow E &\quad \text{no es violación}
+    \end{align*}
+
+    \item \textbf{Normaliza de acuerdo con la 4NF.}
+    
+    Al normalizar, tenemos que para la violación $A \twoheadrightarrow B$, dividiendo $R$:
+    \begin{itemize}
+        \item $R_1(A, B)$ con $\{A \twoheadrightarrow B\}$. Para $R_1$, notemos que $A \twoheadrightarrow B$ es una DMV trivial y entonces $R_1$ ya está en 4NF.
+        \item $R_2(A, C, D, E)$ con $\{A \rightarrow D\}$. 
+        
+        Notemos que al perder $B$ de $R_2$ perdemos 2 DFs de $R_2$ ($AB \rightarrow C$ y $AB \rightarrow E$).
+        
+        Para $R_2$, tenemos la cerradura:
+        \[
+            \{A\}^+ = \{AD\}
+        \]
+        Por lo que una llave para $R_2$ es $ACE$. Notemos que $A$ no es superllave de $R_2$, por lo que tenemos una violación ($A \rightarrow D$). Dividiendo $R_2$, tenemos:
+        \begin{itemize}
+            \item $R_3(A, D)$ con $\{A \rightarrow D\}$. Como en $R_3$ pasa que $\{A\}^+ = \{AD\}$, entonces $A$ es superllave de $R_3$ y no hay violaciones, por lo que $R_3$ está en 4NF.
+            \item $R_4(A, C, E)$ con la DF trivial $\{ACE \rightarrow ACE\}$. Dado que $\{ACE\}^+ = \{ACE\}$, entonces $ACE$ es superllave de $R_4$, por lo que no hay violaciones y la relación ya está en 4NF.
+        \end{itemize}
+        \item De lo anterior tenemos la siguiente división de $R$ a la 4NF:
+        \begin{itemize}
+            \item $R_1(A, B)$ con $\{A \twoheadrightarrow B\}$
+            \item $R_3(A, D)$ con $\{A \rightarrow D\}$
+            \item $R_4(A, C, E)$ con llave $ACE$
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
