@@ -1,0 +1,75 @@
+\section*{1. Preguntas de repaso:}
+\addcontentsline{toc}{section}{Ejercicio 1}
+%===================================================================================================================================================================================
+\subsubsection*{i. Qué significa que una descomposición mantenga las propiedades de join sin pérdida y preservación de dependencias funcionales.}
+\addcontentsline{toc}{subsection}{i.}
+Sean $R$ un esquema de relación y $F$ un conjunto de dependencias funcionales de $R$.
+
+\begin{itemize}
+\item \textbf{Descomposición sin pérdidas} 
+
+Supongamos que $R_1$ y $R_2$ forman una descomposición de $R$ y sea $r(R)$ una relación con el esquema $R$. 
+
+La descomposición es sin pérdidas si para todos los ejemplares que satisfacen las dependencias funcionales especificadas de la base de datos, se cumple que: 
+\[
+\Pi_{R_1}(r) \bowtie \Pi_{R_2}(r) = r.
+\]
+Es decir, si se proyecta $r$ sobre $R_1$ y $R_2$ y se calcula la reunión natural de las proyecciones, se obtiene exactamente $r$. 
+
+ $R_1$ y $R_2$ forman una descomposición sin pérdidas de $R$ si al menos una de las siguientes dependencias está en $F^+$
+\[
+R_1 \cap R_2 \rightarrow R_1 \qquad \text{ó} \qquad R_1 \cap R_2 \rightarrow R_2.
+\]
+
+\item \textbf{Conservación de las dependencias}
+
+Sea $R_1, R_2, \dots, R_n$ una descomposición de $R$. La restricción de $F$ a $R_i$ es el conjunto $F_i$ de todas las dependencias funcionales de $F^+$ que solo incluyen atributos de $R_i$. 
+
+Como las dependencias de cada $F_i$ involucran atributos de un solo esquema, se pueden comprobar verificando solo esa relación. 
+
+Sea \(F' = F_1 \cup F_2 \cup \dots \cup F_n.\). En general $F' \neq F$, pero puede ocurrir que $F'^+ = F^+$. 
+
+Si es así, todas las dependencias de $F$ están implicadas lógicamente por $F'$, y al comprobar que se satisface $F'$ se comprueba que se satisface $F$. 
+
+Las descomposiciones que cumplen $F'^+ = F^+$ son las que conservan las dependencias.
+\end{itemize}
+
+%=========================================================================================================================================================================================================================================
+\subsubsection*{ii. ¿Qué es una dependencia funcional y cómo se define?}
+\addcontentsline{toc}{subsection}{ii.}
+
+Una dependencia funcional es una restricción que existe entre dos conjuntos de atributos de una relación \(R\), sirven para identificar llaves y evitar la redundancia de datos.
+
+Si \(X\) y \(Y\) son conjuntos de atributos de \(R\), decimos que \(Y\) depende funcionalmente de \(X\), denotado como \(X \rightarrow Y\), si y solo si, para cada valor de \(X\) existe exactamente un valor asociado de \(Y\). Es decir, los valores de \(X\) determinan de forma única los valores de \(Y\). 
+
+%=========================================================================================================================================================================================================================================
+\subsubsection*{iii. Sea A la llave de R (A, B, C). Indica todas las dependencias funcionales que implica A.}
+\addcontentsline{toc}{subsection}{iii.}
+
+Por reflexividad, ya que $A \subseteq A$:
+\[
+A \rightarrow A 
+\]
+
+Como $A$ es llave de $R$, determina a todos los atributos de la relación, es decir, $A \rightarrow ABC$.
+
+Aplicando la regla de descomposición:
+\[
+A \rightarrow B, \quad A \rightarrow C, \quad A \rightarrow AB, \quad A \rightarrow AC, \quad A \rightarrow BC, \quad A \rightarrow ABC.
+\]
+%=========================================================================================================================================================================================================================================
+\subsubsection*{iv. ¿Qué es una forma normal? ¿Cuál es el objetivo de normalizar un modelo de datos?}
+\addcontentsline{toc}{subsection}{iv.}
+
+Una forma normal es un estado que cumple una relación respecto a sus dependencias funcionales. Las formas normales permiten identificar el conjunto adecuado de relaciones que respalden los requerimientos de datos de una organización. 
+
+Para normalizar una base de datos se examinan las dependencias funcionales y se comprueba el cumplimiento de cada regla (forma normal). Cuando una regla no se cumple, la relación se descompone en varios esquemas más pequeños y bien estructurados que sí la cumplan.
+
+El objetivo de normalizar es eliminar la redundancia y las anomalías de inserción, actualización y borrado. Las distintas formas normales (1NF, 2NF, 3NF, BCNF, 4NF, 5NF) representan los grados de eliminación de redundancia que pueden lograrse.
+%=========================================================================================================================================================================================================================================
+\subsubsection*{v. ¿En qué casos es preferible lograr 3NF en vez de BCNF?}
+\addcontentsline{toc}{subsection}{v.}
+
+Cuando la descomposición en BCNF implica perder alguna dependencia y verificarla exigiría hacer joins en cada actualización.
+
+BCNF siempre se logra una descomposición sin pérdidas, pero no siempre se pueden conservar las dependencias. En cambio, con la 3NF siempre es posible obtener una descomposición en 3NF que sea sin pérdidas y que conserve las dependencias.

@@ -1,0 +1,184 @@
+\section*{Ejercicio 8}
+\addcontentsline{toc}{section}{Ejercicio 8}
+
+Para cada uno de los esquemas que se muestran a continuación, con su respectivo conjunto de dependencias funcionales:
+
+\subsubsection*{a. $\mathbf{R (A, B, C, D, E, F, G)}$  con $\mathbf{F = \{AB \rightarrow C, AB \rightarrow F, A \rightarrow D, A \rightarrow E, B \rightarrow G\}}$}
+\addcontentsline{toc}{subsection}{a.}
+%======================================================================================================================================================================================================================================
+\begin{itemize}
+
+\item \textbf{Indica alguna llave candidata para la relación R.}
+
+Notemos que $A$ y $B$ no aparecen en el lado derecho de ninguna dependencia.
+
+   Para asignar la llave, veamos las cerraduras:
+    \begin{align*}
+        \{AB\}^+ &= \{ABCFDEG\} \\
+        \{A\}^+ &= \{ADE\} \\
+        \{B\}^+ &= \{BG\}
+    \end{align*}
+  $AB$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata.
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
+
+
+\begin{itemize}
+\item $AB \rightarrow C$ no es violación 
+\item $AB \rightarrow F$ no es violación 
+\item $A \rightarrow D$  es violación 
+\item $A \rightarrow E$ es violación 
+\item $B \rightarrow G$ es violación 
+\end{itemize}
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
+
+\begin{itemize}
+\item \textbf{Superfluos del lado izquierdo.}
+
+$AB \rightarrow C$ 
+
+¿A es superfluo? Sí lo fuera $\Rightarrow$ $B \rightarrow C$ $\Rightarrow$ $\{B\}^+ = \{BG\}$ ¿Aparece C? No
+
+$\therefore$ A no es superfluo. 
+
+¿B es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow C$ $\Rightarrow$ $\{A\}^+ = \{ADE\}$ ¿Aparece C? No
+
+$\therefore$ B no es superfluo.
+
+$AB \rightarrow F$
+
+¿A es superfluo? Sí lo fuera $\Rightarrow$ $B \rightarrow F$ $\Rightarrow$ $\{B\}^+ = \{BG\}$ ¿Aparece F? No
+
+$\therefore$ A no es superfluo. 
+
+¿B es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow F$ $\Rightarrow$ $\{A\}^+ = \{ADE\}$ ¿Aparece F? No
+
+$\therefore$ B no es superfluo.
+ 
+No existen superfluos por la izquierda.
+
+\item \textbf{Superfluos del lado derecho.}
+
+Todas las dependencias ya tienen un único atributo en el lado derecho, por lo que no es necesario descomponer ninguna.
+
+\end{itemize}
+
+\[
+F_{\min} = \{AB \rightarrow C,\; AB \rightarrow F,\; A \rightarrow D,\; A \rightarrow E,\; B \rightarrow G\} 
+\]
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
+
+\begin{itemize}
+\item $R_1(A, B, C, F)$ con $\{AB \rightarrow C, AB \rightarrow F\}$ 
+\item $R_2(A, D, E)$ con $\{A \rightarrow D, A \rightarrow E\}$ 
+\item $R_3(B, G)$ con $\{B \rightarrow G\}$ 
+\end{itemize}
+
+
+\end{itemize}
+
+%=========================================================================================================================================================================================================================================
+\subsubsection*{b. $\mathbf{R (A, B, C, D, E, F, G)}$ con $\mathbf{F = \{A \rightarrow B, CD \rightarrow FG, G \rightarrow E, B \rightarrow D, A \rightarrow C, E \rightarrow A\}}$}
+\addcontentsline{toc}{subsection}{b.}
+
+\begin{itemize}
+
+\item \textbf{Indica alguna llave candidata para la relación R.}
+
+Notemos que que \(F\) no aparece en el lado izquierdo de ninguna dependencia funcional. Por lo tanto, no puede determinar ningún otro atributo y no es necesario incluirlo en ninguna llave candidata.
+
+   Para asignar la llave, veamos las cerraduras:
+    \begin{align*}
+        \{A\}^+ &= \{ABCDFGE\} \\
+        \{E\}^+ &= \{EABCDFG\} \\
+        \{G\}^+ &= \{GEABCDF\} \\
+        \{CD\}^+ &= \{CDFGEAB\} \\
+        \{BC\}^+ &= \{BCDFGEA\} \\
+        \{B\}^+ &= \{BD\} \\
+        \{C\}^+ &= \{C\} \\
+        \{D\}^+ &= \{D\}
+    \end{align*}
+  $A$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata. 
+  
+  Además, $E$, $G$, $CD$ y $BC$ también son llaves candidatas.
+
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
+
+\begin{itemize}
+\item $A \rightarrow B$ no es violación 
+\item $CD \rightarrow FG$ no es violación 
+\item $G \rightarrow E$ no es violación 
+\item $B \rightarrow D$ no es violación 
+\item $A \rightarrow C$ no es violación 
+\item $E \rightarrow A$ no es violación 
+\end{itemize}
+
+No existen violaciones a 3NF, por lo que $R$ ya se encuentra en 3NF.
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
+
+\begin{itemize}
+
+\item \textbf{Superfluos del lado derecho.}
+
+$CD \rightarrow FG$ se descompone en $CD \rightarrow F$ y $CD \rightarrow G$:
+\[
+F = \{A \rightarrow B,\; A \rightarrow C,\; B \rightarrow D,\; CD \rightarrow F,\; CD \rightarrow G,\; G \rightarrow E,\; E \rightarrow A\}
+\]
+
+\item \textbf{Superfluos del lado izquierdo.}
+
+$CD \rightarrow F$
+
+¿C es superfluo? Si lo fuera $\Rightarrow$ $D \rightarrow F$ $\Rightarrow$ $\{D\}^+ = \{D\}$ ¿Aparece F? No
+
+$\therefore$ C no es superfluo.
+
+¿D es superfluo? Si lo fuera $\Rightarrow$ $C \rightarrow F$ $\Rightarrow$ $\{C\}^+ = \{C\}$ ¿Aparece F? No
+
+$\therefore$ D no es superfluo.
+
+$CD \rightarrow G$
+
+¿C es superfluo? Si lo fuera $\Rightarrow$ $D \rightarrow G$ $\Rightarrow$ $\{D\}^+ = \{D\}$ ¿Aparece G? No
+
+$\therefore$ C no es superfluo.
+
+¿D es superfluo? Si lo fuera $\Rightarrow$ $C \rightarrow G$ $\Rightarrow$ $\{C\}^+ = \{C\}$ ¿Aparece G? No
+
+$\therefore$ D no es superfluo.
+
+No existen superfluos por la izquierda.
+\end{itemize}
+
+Ninguna dependencia es redundante.
+\[
+F_{\min} = \{A \rightarrow B,\; A \rightarrow C,\; B \rightarrow D,\; CD \rightarrow F,\; CD \rightarrow G,\; G \rightarrow E,\; E \rightarrow A\}
+\]
+
+%=========================================================================================================================================================================================================================================
+
+\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
+
+\begin{itemize}
+\item $R_1(A, B, C)$ con $\{A \rightarrow B, A \rightarrow C, BC \rightarrow A\}$
+\item $R_2(B, D)$ con $\{B \rightarrow D\}$
+\item $R_3(C, D, F, G)$ con $\{CD \rightarrow F, CD \rightarrow G, G \rightarrow C, G \rightarrow D, G \rightarrow F\}$
+\item $R_4(G, E)$ con $\{G \rightarrow E, E \rightarrow G\}$
+\item $R_5(E, A)$ con $\{E \rightarrow A, A \rightarrow E\}$
+\end{itemize}
+
+\end{itemize}
