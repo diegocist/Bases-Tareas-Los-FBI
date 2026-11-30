@@ -1,0 +1,78 @@
+\section*{Ejercicio 2}
+\addcontentsline{toc}{section}{Ejercicio 2}
+
+\textbf{Proporciona algunos ejemplos que demuestren que las siguientes reglas no son v\'alidas:}
+
+\subsection*{a. Si $A \rightarrow B$ entonces $B \rightarrow A$.}
+\addcontentsline{toc}{subsection}{a.}
+
+Tenemos la relación $\text{Cliente}(\text{id\_Cliente}, \text{Nombre})$, donde $A = \text{id\_Cliente}$ y $B = \text{Nombre}$, con la siguiente información.
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$\text{id\_Cliente}$ ($A$) & $\text{Nombre}$ ($B$) \\
+\hline
+0001 & Juan \\
+0002 & H\'ector \\
+0003 & Juan \\
+\hline
+\end{tabular}
+\end{center}
+
+Un identificador de cliente determina funcionalmente al nombre del cliente, ya que para cada valor de $\text{id\_Cliente}$ le corresponde de forma única un valor en el atributo $\text{Nombre}$. Mientras que el nombre no determina funcionalmente al $\text{id\_Cliente}$. Como se observa en la relación, existen dos tuplas distintas que tienen el mismo valor (\texttt{Juan}), pero les corresponde un identificador diferente (\texttt{0001} y \texttt{0003}), lo cual viola la dependencia funcional.
+
+Por lo tanto, que $A \rightarrow B$ sea verdadera no implica que $B \rightarrow A$ también lo sea.
+
+\subsection*{b. Si $AB \rightarrow C$ entonces $A \rightarrow C$ y $B \rightarrow C$.}
+\addcontentsline{toc}{subsection}{b.}
+
+Tenemos la relación $\text{Pedido}(\text{id\_Pedido}, \text{id\_Producto}, \text{Cantidad})$, donde $A = \text{id\_Pedido}$, $B = \text{id\_Producto}$ y $C = \text{Cantidad}$, con la siguiente información:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$\text{id\_Pedido}$ ($A$) & $\text{id\_Producto}$ ($B$) & $\text{Cantidad}$ ($C$) \\
+\hline
+P001 & ART-10 & 2 \\
+P001 & ART-20 & 5 \\
+P002 & ART-10 & 3 \\
+\hline
+\end{tabular}
+\end{center}
+
+Un identificador del pedido junto con un identificador de producto determina funcionalmente a la cantidad solicitada ($AB \rightarrow C$), ya que para cada par único $(\text{id\_Pedido}, \text{id\_Producto})$ le corresponde un único valor en el atributo $\text{Cantidad}$. 
+
+Sin embargo, ninguno de los atributos por separado determina funcionalmente a la cantidad:
+\begin{itemize}
+    \item $\text{id\_Pedido} \rightarrow \text{Cantidad}$: Observamos que en las dos primeras tuplas de la relación, existen dos registros diferentes que tienen el mismo valor en $\text{id\_Pedido}$ (\texttt{P001}), pero les corresponde una cantidad diferente (\texttt{2} y \texttt{5}), lo cual viola la dependencia funcional.
+    \item $\text{id\_Producto} \rightarrow \text{Cantidad}$: Podemos ver que en la primera y tercera tupla de la relación, existen dos registros distintos que tienen el mismo valor en $\text{id\_Producto}$ (\texttt{ART-10}), pero les corresponde una cantidad diferente (\texttt{2} y \texttt{3}), lo cual también viola la dependencia funcional.
+\end{itemize}
+
+Por lo tanto, que $AB \rightarrow C$ sea verdadera no implica que $A \rightarrow C$ y $B \rightarrow C$ también lo sean.
+
+\subsection*{c. Si $AB \rightarrow C$ y $A \rightarrow C$, entonces $B \rightarrow C$.}
+\addcontentsline{toc}{subsection}{c.}
+
+Tenemos la relación $\text{Pedido}(\text{id\_Pedido}, \text{id\_Producto}, \text{id\_Cliente})$, donde $A = \text{id\_Pedido}$, $B = \text{id\_Producto}$ y $C = \text{id\_Cliente}$, con los siguientes datos:
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$\text{id\_Pedido}$ ($A$) & $\text{id\_Producto}$ ($B$) & $\text{id\_Cliente}$ ($C$) \\
+\hline
+P001 & ART-10 & 0001 \\
+P001 & ART-20 & 0001 \\
+P002 & ART-10 & 0002 \\
+\hline
+\end{tabular}
+\end{center}
+
+Observamos que las dos condiciones iniciales se cumplen:
+\begin{itemize}
+    \item $\text{id\_Pedido}, \text{id\_Producto} \rightarrow \text{id\_Cliente}$: Por la regla del aumento (al agregar $B$ en ambos lados de $A \rightarrow C$), la combinación de pedido y producto también determina funcionalmente al cliente.
+    \item $\text{id\_Pedido} \rightarrow \text{id\_Cliente}$: Un identificador de pedido determina funcionalmente al identificador del cliente, ya que cada pedido pertenece a un único cliente (\texttt{P001} corresponde siempre al cliente \texttt{0001} y \texttt{P002} al cliente \texttt{0002}).
+    \item $\text{id\_Producto} \rightarrow \text{id\_Cliente}$: El identificador de producto no determina funcionalmente al cliente. Observamos que en la primera y tercera tupla de la relación, existen dos registros distintos que tienen el mismo valor en $\text{id\_Producto}$ (\texttt{ART-10}), pero les corresponde un cliente diferente (\texttt{0001} y \texttt{0002}), lo cual viola la dependencia funcional.
+\end{itemize}
+
+Por lo tanto, que $AB \rightarrow C$ y $A \rightarrow C$ sean verdaderas no implica que $B \rightarrow C$ también lo sea.
