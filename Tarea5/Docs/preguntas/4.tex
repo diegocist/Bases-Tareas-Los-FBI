@@ -22,28 +22,28 @@ S1032 & Robin Plevin & P110 & John Walker & 15-Sep-13 \quad 18.00 & S13 \\
 \addcontentsline{toc}{subsection}{a.}
 
 \begin{itemize}
-    \item \textbf{Anomalía de inserción:} Dada la tabla anterior, si queremos almacenar la información de un nuevo dentista (\texttt{staffNo} y \texttt{dentistName}), o asignarlo a una clínica específica (\texttt{surgeryNo}) en una fecha determinada y supongamos que aún no tiene pacientes, no nos es posible a menos que también se almacene información no relacionada como los datos de un paciente (\texttt{patNo}, \texttt{patName}) y una hora de cita (\texttt{time}), dado que los atributos de la cita forman parte de la llave primaria y no pueden contener valores nulos.
+    \item \textbf{Anomalía de inserción:} Dada la tabla anterior, si queremos almacenar la información de un nuevo dentista (\texttt{staffNo} y \texttt{dentistName}), o asignarlo a una clínica específica (\texttt{surgeryNo}) en una fecha determinada y supongamos que aún no tiene pacientes, no nos es posible a menos que también se almacene información no relacionada como los datos de un paciente (\texttt{patNo}, \texttt{patName}) y una hora de cita (\texttt{time}), dado que los atributos de la cita forman parte de la llave y no pueden contener valores nulos. De manera similar, tampoco es posible registrar a un paciente nuevo si aún no tiene una cita asignada, ya que faltaría el dentista, la fecha y la hora.
 
-    \item \textbf{Anomalía de eliminación:} Si se elimina la tupla correspondiente a la cita del paciente \texttt{P110} (\texttt{John Walker}) el día \texttt{15-Sep-13} a las \texttt{18.00}, como tal no solo borramos la cita, sino que también perdemos los datos del paciente y que el dentista \texttt{S1032} (\texttt{Robin Plevin}) estuvo asignado a esa clínica \texttt{S13} durante esa fecha.
+    \item \textbf{Anomalía de eliminación:} Si se elimina la tupla correspondiente a la cita del paciente \texttt{P110} (\texttt{John Walker}) el día \texttt{15-Sep-13} a las \texttt{18.00}, no solo borramos la cita, sino que también perdemos los datos del paciente y que el dentista \texttt{S1032} (\texttt{Robin Plevin}) estuvo asignado a la clínica \texttt{S13} durante esa fecha.
 
-    \item \textbf{Anomalía de actualización:} El nombre del dentista y el número de clínica asignada por día se repite en varias tuplas. Por ejemplo, si la dentista \texttt{S1011} (\texttt{Tony Smith}) cambia de nombre o si su asignación de clínica para el día \texttt{12-Sep-13} cambia de \texttt{S15} a \texttt{S12}, tenemos que modificar todas las tuplas donde aparece esta información; ya que si no, se generarán inconsistencias en la base de datos.
+    \item \textbf{Anomalía de actualización:} El nombre del dentista y el número de clínica asignada por día se repiten en varias tuplas. Por ejemplo, si el dentista \texttt{S1011} (\texttt{Tony Smith}) cambia de nombre o si su asignación de clínica para el día \texttt{12-Sep-13} cambia de \texttt{S15} a \texttt{S12}, tenemos que modificar todas las tuplas donde aparece esta información; ya que si no, se generarán inconsistencias en la base de datos.
 \end{itemize}
 
 \subsection*{b. Identifica las dependencias funcionales representadas por los atributos mostrados en la tabla. Indique cualquier suposición que haga sobre los datos y los atributos mostrados en esta tabla.}
 \addcontentsline{toc}{subsection}{b.}
 
-Dada la Primera Forma Normal, el atributo compuesto \texttt{appointment date time} lo descomponemos en dos atributos atómicos: \texttt{appointmentDate} y \texttt{appointmentTime}. De este modo, el esquema de la relación queda como:
+Dada la Primera Forma Normal (valores atómicos), el atributo \texttt{appointment date time} lo separamos en dos atributos: \texttt{appointmentDate} y \texttt{appointmentTime}. De este modo, el esquema de la relación queda como:
 \[
 R(\text{staffNo}, \text{dentistName}, \text{patNo}, \text{patName}, \text{appointmentDate}, \text{appointmentTime}, \text{surgeryNo})
 \]
 
 \textbf{Suposiciones sobre los datos y la semántica del problema:}
 \begin{enumerate}
-    \item Cada (\texttt{staffNo}) es único y determina un único nombre de dentista (\texttt{dentistName}), aunque dos dentistas diferentes tengan el mismo nombre.
-    \item Cada (\texttt{patNo}) es único y determina un único nombre de paciente (\texttt{patName}), aunque dos pacientes distintos tengan el mismo nombre.
-    \item Cada (\texttt{appointmentDate}), un dentista (\texttt{staffNo}) es asignado a una única clínica (\texttt{surgeryNo}).
+    \item Cada \texttt{staffNo} es único y determina un único nombre de dentista (\texttt{dentistName}), aunque dos dentistas diferentes tengan el mismo nombre.
+    \item Cada \texttt{patNo} es único y determina un único nombre de paciente (\texttt{patName}), aunque dos pacientes distintos tengan el mismo nombre.
+    \item Para cada fecha (\texttt{appointmentDate}), un dentista (\texttt{staffNo}) es asignado a una única clínica (\texttt{surgeryNo}), y dicha clínica no cambia a lo largo del mismo día.
     \item Un dentista (\texttt{staffNo}) solo puede atender a un paciente (\texttt{patNo}) a la vez en una fecha (\texttt{appointmentDate}) y hora (\texttt{appointmentTime}) determinadas.
-    \item Un paciente (\texttt{patNo}) solo puede asistir a una cita a la vez en una fecha (\texttt{appointmentDate}) y hora (\texttt{appointmentTime}) determinadas.
+    \item Un paciente (\texttt{patNo}) solo puede asistir a una cita a la vez en una fecha (\texttt{appointmentDate}) y hora (\texttt{appointmentTime}) determinadas, y puede atenderse con distintos dentistas en distintas fechas (como ocurre con \texttt{P105} en los datos).
 \end{enumerate}
 
 Por lo anterior, identificamos las siguientes dependencias funcionales no triviales:
@@ -60,75 +60,78 @@ Por lo anterior, identificamos las siguientes dependencias funcionales no trivia
 
 \subsubsection*{1. Llave candidata y violaciones a la 3NF}
 
-A partir de $R(\text{staffNo}, \text{dentistName}, \text{patNo}, \text{patName}, \text{appointmentDate}, \text{appointmentTime}, \text{surgeryNo})$:
 \begin{itemize}
-    \item $\{\text{staffNo}\}^+ = \{\text{staffNo}, \text{dentistName}\}$
-    \item $\{\text{patNo}\}^+ = \{\text{patNo}, \text{patName}\}$
-    \item $\{\text{staffNo}, \text{appointmentDate}\}^+ = \{\text{staffNo}, \text{appointmentDate}, \text{dentistName}, \text{surgeryNo}\}$
-    \item $\{\text{staffNo}, \text{appointmentDate}, \text{appointmentTime}\}^+ = \{\text{staffNo}, \text{dentistName}, \text{patNo}, \text{patName}, \text{appointmentDate}, \text{appointmentTime}, \text{surgeryNo}\}$
-    \item $\{\text{patNo}, \text{appointmentDate}, \text{appointmentTime}\}^+ = \{\text{staffNo}, \text{dentistName}, \text{patNo}, \text{patName}, \text{appointmentDate}, \text{appointmentTime}, \text{surgeryNo}\}$
+    \item $\{\text{staffNo}\}^+ = \{\text{staffNo}, \allowbreak \text{dentistName}\}$
+    \item $\{\text{patNo}\}^+ = \{\text{patNo}, \allowbreak \text{patName}\}$
+    \item $\{\text{staffNo}, \allowbreak \text{appointmentDate}\}^+ = \{\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{dentistName}, \allowbreak \text{surgeryNo}\}$
+    \item $\{\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}\}^+ = \{\text{staffNo}, \allowbreak \text{dentistName}, \allowbreak \text{patNo}, \allowbreak \text{patName}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}, \allowbreak \text{surgeryNo}\}$
+    \item $\{\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}\}^+ = \{\text{staffNo}, \allowbreak \text{dentistName}, \allowbreak \text{patNo}, \allowbreak \text{patName}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}, \allowbreak \text{surgeryNo}\}$
 \end{itemize}
 
-Llave candidata elegida: $\{\text{staffNo}, \text{appointmentDate}, \text{appointmentTime}\}$ (también $\{\text{patNo}, \text{appointmentDate}, \text{appointmentTime}\}$ es llave candidata).
+Llaves candidatas: $\{\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}\}$ y $\{\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}\}$. Elegimos $\{\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}\}$.
 
-Violaciones a la 3NF:
+\textbf{Violaciones a la 3NF:}
 \begin{itemize}
     \item $\text{staffNo} \rightarrow \text{dentistName}$
     \item $\text{patNo} \rightarrow \text{patName}$
-    \item $\text{staffNo}, \text{appointmentDate} \rightarrow \text{surgeryNo}$
+    \item $\text{staffNo}, \allowbreak \text{appointmentDate} \rightarrow \text{surgeryNo}$
 \end{itemize}
+
+Las DF restantes no violan 3NF porque su lado izquierdo es superllave.
 
 \subsubsection*{2. Conjunto mínimo}
 
-Prueba de atributos superfluos por la izquierda:
+No hay lados izquierdos repetidos para unir ni atributos superfluos por la derecha.
+
+\textbf{Superfluos por la izquierda:}
 \begin{itemize}
-    \item En $\text{staffNo}, \text{appointmentDate} \rightarrow \text{surgeryNo}$:
+    \item En $\text{staffNo}, \allowbreak \text{appointmentDate} \rightarrow \text{surgeryNo}$:
     \begin{itemize}
         \item $\{\text{appointmentDate}\}^+ = \{\text{appointmentDate}\}$ (no contiene $\text{surgeryNo}$).
-        \item $\{\text{staffNo}\}^+ = \{\text{staffNo}, \text{dentistName}\}$ (no contiene $\text{surgeryNo}$).
+        \item $\{\text{staffNo}\}^+ = \{\text{staffNo}, \allowbreak \text{dentistName}\}$ (no contiene $\text{surgeryNo}$).
     \end{itemize}
-    \item En $\text{staffNo}, \text{appointmentDate}, \text{appointmentTime} \rightarrow \text{patNo}$:
+    \item En $\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime} \rightarrow \text{patNo}$:
     \begin{itemize}
-        \item $\{\text{appointmentDate}, \text{appointmentTime}\}^+ = \{\text{appointmentDate}, \text{appointmentTime}\}$ (no contiene $\text{patNo}$).
-        \item $\{\text{staffNo}, \text{appointmentTime}\}^+ = \{\text{staffNo}, \text{appointmentTime}, \text{dentistName}\}$ (no contiene $\text{patNo}$).
-        \item $\{\text{staffNo}, \text{appointmentDate}\}^+ = \{\text{staffNo}, \text{appointmentDate}, \text{dentistName}, \text{surgeryNo}\}$ (no contiene $\text{patNo}$).
+        \item $\{\text{appointmentDate}, \allowbreak \text{appointmentTime}\}^+ = \{\text{appointmentDate}, \allowbreak \text{appointmentTime}\}$ (no contiene $\text{patNo}$).
+        \item $\{\text{staffNo}, \allowbreak \text{appointmentTime}\}^+ = \{\text{staffNo}, \allowbreak \text{appointmentTime}, \allowbreak \text{dentistName}\}$ (no contiene $\text{patNo}$).
+        \item $\{\text{staffNo}, \allowbreak \text{appointmentDate}\}^+ = \{\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{dentistName}, \allowbreak \text{surgeryNo}\}$ (no contiene $\text{patNo}$).
     \end{itemize}
-    \item En $\text{patNo}, \text{appointmentDate}, \text{appointmentTime} \rightarrow \text{staffNo}$:
+    \item En $\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime} \rightarrow \text{staffNo}$:
     \begin{itemize}
-        \item $\{\text{appointmentDate}, \text{appointmentTime}\}^+ = \{\text{appointmentDate}, \text{appointmentTime}\}$ (no contiene $\text{staffNo}$).
-        \item $\{\text{patNo}, \text{appointmentTime}\}^+ = \{\text{patNo}, \text{appointmentTime}, \text{patName}\}$ (no contiene $\text{staffNo}$).
-        \item $\{\text{patNo}, \text{appointmentDate}\}^+ = \{\text{patNo}, \text{appointmentDate}, \text{patName}\}$ (no contiene $\text{staffNo}$).
+        \item $\{\text{appointmentDate}, \allowbreak \text{appointmentTime}\}^+ = \{\text{appointmentDate}, \allowbreak \text{appointmentTime}\}$ (no contiene $\text{staffNo}$).
+        \item $\{\text{patNo}, \allowbreak \text{appointmentTime}\}^+ = \{\text{patNo}, \allowbreak \text{appointmentTime}, \allowbreak \text{patName}\}$ (no contiene $\text{staffNo}$).
+        \item $\{\text{patNo}, \allowbreak \text{appointmentDate}\}^+ = \{\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{patName}\}$ (no contiene $\text{staffNo}$).
     \end{itemize}
 \end{itemize}
 
-Conjunto mínimo resultante:
+Conjunto mínimo ($F_{\min}$):
 \begin{itemize}
     \item $\text{staffNo} \rightarrow \text{dentistName}$
     \item $\text{patNo} \rightarrow \text{patName}$
-    \item $\text{staffNo}, \text{appointmentDate} \rightarrow \text{surgeryNo}$
-    \item $\text{staffNo}, \text{appointmentDate}, \text{appointmentTime} \rightarrow \text{patNo}$
-    \item $\text{patNo}, \text{appointmentDate}, \text{appointmentTime} \rightarrow \text{staffNo}$
+    \item $\text{staffNo}, \allowbreak \text{appointmentDate} \rightarrow \text{surgeryNo}$
+    \item $\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime} \rightarrow \text{patNo}$
+    \item $\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime} \rightarrow \text{staffNo}$
 \end{itemize}
 
 \subsubsection*{3. Relaciones en 3NF (algoritmo de síntesis)}
 
 \begin{enumerate}
-    \item Esquemas por cada dependencia del conjunto mínimo:
+    \item Esquemas por cada DF en $F_{\min}$:
     \begin{itemize}
-        \item $R_1(\text{staffNo}, \text{dentistName})$ — llave: $\text{staffNo}$
-        \item $R_2(\text{patNo}, \text{patName})$ — llave: $\text{patNo}$
-        \item $R_3(\text{staffNo}, \text{appointmentDate}, \text{surgeryNo})$ — llave: $\text{staffNo}, \text{appointmentDate}$
-        \item $R_4(\text{staffNo}, \text{appointmentDate}, \text{appointmentTime}, \text{patNo})$ — llaves candidatas: $\{\text{staffNo}, \text{appointmentDate}, \text{appointmentTime}\}$, $\{\text{patNo}, \text{appointmentDate}, \text{appointmentTime}\}$
-        \item $R_5(\text{patNo}, \text{appointmentDate}, \text{appointmentTime}, \text{staffNo})$
+        \item $R_1(\text{staffNo}, \allowbreak \text{dentistName})$
+        \item $R_2(\text{patNo}, \allowbreak \text{patName})$
+        \item $R_3(\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{surgeryNo})$
+        \item $R_4(\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}, \allowbreak \text{patNo})$
+        \item $R_5(\text{patNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}, \allowbreak \text{staffNo})$
     \end{itemize}
-    \item Se elimina $R_5$ por tener los mismos atributos que $R_4$.
-    \item Las llaves candidatas ya están incluidas en $R_4$.
+    \item Se elimina $R_5$ por ser subconjunto (igual conjunto de atributos) de $R_4$.
+    \item Las llaves candidatas ya están contenidas en $R_4$.
 \end{enumerate}
 
-Relaciones finales en 3NF:
+Relaciones en 3NF:
 \begin{itemize}
-    \item $R_1(\text{staffNo}, \text{dentistName})$
-    \item $R_2(\text{patNo}, \text{patName})$
-    \item $R_3(\text{staffNo}, \text{appointmentDate}, \text{surgeryNo})$
-    \item $R_4(\text{staffNo}, \text{appointmentDate}, \text{appointmentTime}, \text{patNo})$
+    \item $R_1(\text{staffNo}, \allowbreak \text{dentistName})$
+    \item $R_2(\text{patNo}, \allowbreak \text{patName})$
+    \item $R_3(\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{surgeryNo})$
+    \item $R_4(\text{staffNo}, \allowbreak \text{appointmentDate}, \allowbreak \text{appointmentTime}, \allowbreak \text{patNo})$
 \end{itemize}

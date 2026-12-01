@@ -1,12 +1,12 @@
 \section*{Ejercicio 2}
 \addcontentsline{toc}{section}{Ejercicio 2}
 
-\textbf{Proporciona algunos ejemplos que demuestren que las siguientes reglas no son v\'alidas:}
+\textbf{Proporciona algunos ejemplos que demuestren que las siguientes reglas no son válidas:}
 
 \subsection*{a. Si $A \rightarrow B$ entonces $B \rightarrow A$.}
 \addcontentsline{toc}{subsection}{a.}
 
-Tenemos la relación $\text{Cliente}(\text{id\_Cliente}, \text{Nombre})$, donde $A = \text{id\_Cliente}$ y $B = \text{Nombre}$, con la siguiente información.
+Tenemos la relación $\text{Cliente}(\text{id\_Cliente}, \text{Nombre})$, donde $A = \text{id\_Cliente}$ y $B = \text{Nombre}$, con la siguiente información:
 
 \begin{center}
 \begin{tabular}{|c|c|}
@@ -14,7 +14,7 @@ Tenemos la relación $\text{Cliente}(\text{id\_Cliente}, \text{Nombre})$, donde 
 $\text{id\_Cliente}$ ($A$) & $\text{Nombre}$ ($B$) \\
 \hline
 0001 & Juan \\
-0002 & H\'ector \\
+0002 & Héctor \\
 0003 & Juan \\
 \hline
 \end{tabular}
@@ -27,7 +27,7 @@ Por lo tanto, que $A \rightarrow B$ sea verdadera no implica que $B \rightarrow 
 \subsection*{b. Si $AB \rightarrow C$ entonces $A \rightarrow C$ y $B \rightarrow C$.}
 \addcontentsline{toc}{subsection}{b.}
 
-Tenemos la relación $\text{Pedido}(\text{id\_Pedido}, \text{id\_Producto}, \text{Cantidad})$, donde $A = \text{id\_Pedido}$, $B = \text{id\_Producto}$ y $C = \text{Cantidad}$, con la siguiente información:
+Tenemos la relación $\text{Detalle\_Pedido}(\text{id\_Pedido}, \text{id\_Producto}, \text{Cantidad})$, donde $A = \text{id\_Pedido}$, $B = \text{id\_Producto}$ y $C = \text{Cantidad}$, con la siguiente información:
 
 \begin{center}
 \begin{tabular}{|c|c|c|}
@@ -68,10 +68,14 @@ P002 & ART-10 & 0002 \\
 \end{tabular}
 \end{center}
 
-Observamos que las dos condiciones iniciales se cumplen:
+Observamos que las dos condiciones iniciales se cumplen en la tabla:
 \begin{itemize}
-    \item $\text{id\_Pedido}, \text{id\_Producto} \rightarrow \text{id\_Cliente}$: Por la regla del aumento (al agregar $B$ en ambos lados de $A \rightarrow C$), la combinación de pedido y producto también determina funcionalmente al cliente.
     \item $\text{id\_Pedido} \rightarrow \text{id\_Cliente}$: Un identificador de pedido determina funcionalmente al identificador del cliente, ya que cada pedido pertenece a un único cliente (\texttt{P001} corresponde siempre al cliente \texttt{0001} y \texttt{P002} al cliente \texttt{0002}).
+    \item $\text{id\_Pedido}, \text{id\_Producto} \rightarrow \text{id\_Cliente}$: Se verifica directamente en la tabla porque cada par único $(\text{id\_Pedido}, \text{id\_Producto})$ está asociado a un único cliente (por la regla del aumento a $A \rightarrow C$ para obtener $AB \rightarrow CB$, seguida de la regla de descomposición para obtener $AB \rightarrow C$).
+\end{itemize}
+
+Sin embargo, la conclusión no se cumple:
+\begin{itemize}
     \item $\text{id\_Producto} \rightarrow \text{id\_Cliente}$: El identificador de producto no determina funcionalmente al cliente. Observamos que en la primera y tercera tupla de la relación, existen dos registros distintos que tienen el mismo valor en $\text{id\_Producto}$ (\texttt{ART-10}), pero les corresponde un cliente diferente (\texttt{0001} y \texttt{0002}), lo cual viola la dependencia funcional.
 \end{itemize}
 
