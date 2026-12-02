@@ -9,6 +9,8 @@ Si guardamos todos los datos del formulario en una sola tabla (repitiendo los da
 	\item \textbf{Anomalía de inserción:} Como la tabla depende de las medicaciones registradas, no se puede dar de alta un medicamento nuevo en el inventario, ni registrar un paciente o una sala nueva, hasta que se le asigne una medicación a algún paciente.
 	\item \textbf{Anomalía de actualización:} Si cambia el nombre de una sala, la cama de un paciente o la descripción de un medicamento (por ejemplo, \textit{10223}), se tienen que modificar todas las filas donde aparezca; si alguna no se actualiza, quedan datos inconsistentes.
 	\item \textbf{Anomalía de eliminación:} Si un medicamento, paciente o sala solo aparece en una medicación (como el antibiótico \textit{10334 Tetracyclene}) y se borra ese registro, se pierde por completo toda su información.
+	
+	\item Adicionalmente, el formato de almacenamiento de los datos del paciente es ajeno al tabular con el que se guarda el resto de datos, por lo que el mantenimiento de ambas formas puede generar discrepancias si las restricciones de un formato no contemplan las del otro.
 \end{itemize}
 
 \subsection*{ii. ?`Cuáles son las dependencias funcionales que cumplen en el formulario mostrado en la figura?}
