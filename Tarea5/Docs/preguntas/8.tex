@@ -7,82 +7,100 @@ Para cada uno de los esquemas que se muestran a continuación, con su respectivo
 \addcontentsline{toc}{subsection}{a.}
 %======================================================================================================================================================================================================================================
 \begin{itemize}
-
-\item \textbf{Indica alguna llave candidata para la relación R.}
-
-Notemos que $A$ y $B$ no aparecen en el lado derecho de ninguna dependencia.
-
-   Para asignar la llave, veamos las cerraduras:
-    \begin{align*}
-        \{AB\}^+ &= \{ABCFDEG\} \\
-        \{A\}^+ &= \{ADE\} \\
-        \{B\}^+ &= \{BG\}
-    \end{align*}
-  $AB$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata.
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
-
-
-\begin{itemize}
-\item $AB \rightarrow C$ no es violación 
-\item $AB \rightarrow F$ no es violación 
-\item $A \rightarrow D$  es violación 
-\item $A \rightarrow E$ es violación 
-\item $B \rightarrow G$ es violación 
-\end{itemize}
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
-
-\begin{itemize}
-\item \textbf{Superfluos del lado izquierdo.}
-
-$AB \rightarrow C$ 
-
-?`A es superfluo? Sí lo fuera $\Rightarrow$ $B \rightarrow C$ $\Rightarrow$ $\{B\}^+ = \{BG\}$ ?`Aparece C? No
-
-$\therefore$ A no es superfluo. 
-
-?`B es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow C$ $\Rightarrow$ $\{A\}^+ = \{ADE\}$ ?`Aparece C? No
-
-$\therefore$ B no es superfluo.
-
-$AB \rightarrow F$
-
-?`A es superfluo? Sí lo fuera $\Rightarrow$ $B \rightarrow F$ $\Rightarrow$ $\{B\}^+ = \{BG\}$ ?`Aparece F? No
-
-$\therefore$ A no es superfluo. 
-
-?`B es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow F$ $\Rightarrow$ $\{A\}^+ = \{ADE\}$ ?`Aparece F? No
-
-$\therefore$ B no es superfluo.
- 
-No existen superfluos por la izquierda.
-
-\item \textbf{Superfluos del lado derecho.}
-
-Todas las dependencias ya tienen un único atributo en el lado derecho, por lo que no es necesario descomponer ninguna.
-
-\end{itemize}
-
-\[
-F_{\min} = \{AB \rightarrow C,\; AB \rightarrow F,\; A \rightarrow D,\; A \rightarrow E,\; B \rightarrow G\} 
-\]
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
-
-\begin{itemize}
-\item $R_1(A, B, C, F)$ con $\{AB \rightarrow C, AB \rightarrow F\}$ 
-\item $R_2(A, D, E)$ con $\{A \rightarrow D, A \rightarrow E\}$ 
-\item $R_3(B, G)$ con $\{B \rightarrow G\}$ 
-\end{itemize}
-
-
+	
+	\item \textbf{Indica alguna llave candidata para la relación R.}
+	
+	Notemos que $A$ y $B$ no aparecen en el lado derecho de ninguna dependencia.
+	
+	Para asignar la llave, veamos las cerraduras:
+	\begin{align*}
+		\{AB\}^+ &= \{ABCFDEG\} \\
+		\{A\}^+ &= \{ADE\} \\
+		\{B\}^+ &= \{BG\}
+	\end{align*}
+	$AB$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata.
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
+	
+	
+	\begin{itemize}
+		\item $AB \rightarrow C$ no es violación 
+		\item $AB \rightarrow F$ no es violación 
+		\item $A \rightarrow D$  es violación 
+		\item $A \rightarrow E$ es violación 
+		\item $B \rightarrow G$ es violación 
+	\end{itemize}
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
+	
+	\begin{itemize}
+		\item \textbf{Regla de la unión.}
+		
+		Aplicamos la regla de la unión en $AB \rightarrow C$ con $AB \rightarrow F$, y en $A \rightarrow D$ con $A \rightarrow E$:
+		\[
+		F = \{AB \rightarrow CF,\; A \rightarrow DE,\; B \rightarrow G\}
+		\]
+		
+		\item \textbf{Superfluos del lado izquierdo.}
+		
+		$AB \rightarrow CF$ 
+		
+		?`A es superfluo? Sí lo fuera $\Rightarrow$ $B \rightarrow CF$ $\Rightarrow$ $\{B\}^+ = \{BG\}$ ?`Aparecen C y F? No
+		
+		$\therefore$ A no es superfluo. 
+		
+		?`B es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow CF$ $\Rightarrow$ $\{A\}^+ = \{ADE\}$ ?`Aparecen C y F? No
+		
+		$\therefore$ B no es superfluo.
+		
+		No existen superfluos por la izquierda.
+		
+		\item \textbf{Superfluos del lado derecho.}
+		
+		$AB \rightarrow CF$
+		
+		?`C es superfluo? Sí lo fuera $\Rightarrow$ $AB \rightarrow F$ $\Rightarrow$ $F' = \{AB \rightarrow F,\; A \rightarrow DE,\; B \rightarrow G\}$ $\Rightarrow$ $\{AB\}^+ = \{ABFDEG\}$ ?`Aparece C? No
+		
+		$\therefore$ C no es superfluo.
+		
+		?`F es superfluo? Sí lo fuera $\Rightarrow$ $AB \rightarrow C$ $\Rightarrow$ $F' = \{AB \rightarrow C,\; A \rightarrow DE,\; B \rightarrow G\}$ $\Rightarrow$ $\{AB\}^+ = \{ABCDEG\}$ ?`Aparece F? No
+		
+		$\therefore$ F no es superfluo.
+		
+		$A \rightarrow DE$
+		
+		?`D es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow E$ $\Rightarrow$ $F' = \{AB \rightarrow CF,\; A \rightarrow E,\; B \rightarrow G\}$ $\Rightarrow$ $\{A\}^+ = \{AE\}$ ?`Aparece D? No
+		
+		$\therefore$ D no es superfluo.
+		
+		?`E es superfluo? Sí lo fuera $\Rightarrow$ $A \rightarrow D$ $\Rightarrow$ $F' = \{AB \rightarrow CF,\; A \rightarrow D,\; B \rightarrow G\}$ $\Rightarrow$ $\{A\}^+ = \{AD\}$ ?`Aparece E? No
+		
+		$\therefore$ E no es superfluo.
+		
+		($B \rightarrow G$ ya tiene un único atributo en el lado derecho, por lo que no tiene superfluos por la derecha).
+		
+	\end{itemize}
+	
+	Como ya no hubo cambios en la pasada:
+	\[
+	F_{\min} = \{AB \rightarrow CF,\; A \rightarrow DE,\; B \rightarrow G\} 
+	\]
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
+	
+	\begin{itemize}
+		\item $R_1(A, B, C, F)$ con $\{AB \rightarrow CF\}$ 
+		\item $R_2(A, D, E)$ con $\{A \rightarrow DE\}$ 
+		\item $R_3(B, G)$ con $\{B \rightarrow G\}$ 
+	\end{itemize}
+	
+	
 \end{itemize}
 
 %=========================================================================================================================================================================================================================================
@@ -90,95 +108,110 @@ F_{\min} = \{AB \rightarrow C,\; AB \rightarrow F,\; A \rightarrow D,\; A \right
 \addcontentsline{toc}{subsection}{b.}
 
 \begin{itemize}
-
-\item \textbf{Indica alguna llave candidata para la relación R.}
-
-Notemos que \(F\) no aparece en el lado izquierdo de ninguna dependencia funcional. Por lo tanto, no puede determinar ningún otro atributo y no es necesario incluirlo en ninguna llave candidata.
-
-   Para asignar la llave, veamos las cerraduras:
-    \begin{align*}
-        \{A\}^+ &= \{ABCDFGE\} \\
-        \{E\}^+ &= \{EABCDFG\} \\
-        \{G\}^+ &= \{GEABCDF\} \\
-        \{CD\}^+ &= \{CDFGEAB\} \\
-        \{BC\}^+ &= \{BCDFGEA\} \\
-        \{B\}^+ &= \{BD\} \\
-        \{C\}^+ &= \{C\} \\
-        \{D\}^+ &= \{D\}
-    \end{align*}
-  $A$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata. 
-  
-  Además, $E$, $G$, $CD$ y $BC$ también son llaves candidatas.
-
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
-
-\begin{itemize}
-\item $A \rightarrow B$ no es violación 
-\item $CD \rightarrow FG$ no es violación 
-\item $G \rightarrow E$ no es violación 
-\item $B \rightarrow D$ no es violación 
-\item $A \rightarrow C$ no es violación 
-\item $E \rightarrow A$ no es violación 
-\end{itemize}
-
-No existen violaciones a 3NF, por lo que $R$ ya se encuentra en 3NF.
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
-
-\begin{itemize}
-
-\item \textbf{Superfluos del lado derecho.}
-
-$CD \rightarrow FG$ se descompone en $CD \rightarrow F$ y $CD \rightarrow G$:
-\[
-F = \{A \rightarrow B,\; A \rightarrow C,\; B \rightarrow D,\; CD \rightarrow F,\; CD \rightarrow G,\; G \rightarrow E,\; E \rightarrow A\}
-\]
-
-\item \textbf{Superfluos del lado izquierdo.}
-
-$CD \rightarrow F$
-
-?`C es superfluo? Si lo fuera $\Rightarrow$ $D \rightarrow F$ $\Rightarrow$ $\{D\}^+ = \{D\}$ ?`Aparece F? No
-
-$\therefore$ C no es superfluo.
-
-?`D es superfluo? Si lo fuera $\Rightarrow$ $C \rightarrow F$ $\Rightarrow$ $\{C\}^+ = \{C\}$ ?`Aparece F? No
-
-$\therefore$ D no es superfluo.
-
-$CD \rightarrow G$
-
-?`C es superfluo? Si lo fuera $\Rightarrow$ $D \rightarrow G$ $\Rightarrow$ $\{D\}^+ = \{D\}$ ?`Aparece G? No
-
-$\therefore$ C no es superfluo.
-
-?`D es superfluo? Si lo fuera $\Rightarrow$ $C \rightarrow G$ $\Rightarrow$ $\{C\}^+ = \{C\}$ ?`Aparece G? No
-
-$\therefore$ D no es superfluo.
-
-No existen superfluos por la izquierda.
-\end{itemize}
-
-Ninguna dependencia es redundante.
-\[
-F_{\min} = \{A \rightarrow B,\; A \rightarrow C,\; B \rightarrow D,\; CD \rightarrow F,\; CD \rightarrow G,\; G \rightarrow E,\; E \rightarrow A\}
-\]
-
-%=========================================================================================================================================================================================================================================
-
-\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
-
-\begin{itemize}
-\item $R_1(A, B, C)$ con $\{A \rightarrow B, A \rightarrow C, BC \rightarrow A\}$
-\item $R_2(B, D)$ con $\{B \rightarrow D\}$
-\item $R_3(C, D, F, G)$ con $\{CD \rightarrow F, CD \rightarrow G, G \rightarrow C, G \rightarrow D, G \rightarrow F\}$
-\item $R_4(G, E)$ con $\{G \rightarrow E, E \rightarrow G\}$
-\item $R_5(E, A)$ con $\{E \rightarrow A, A \rightarrow E\}$
-\end{itemize}
-
+	
+	\item \textbf{Indica alguna llave candidata para la relación R.}
+	
+	Notemos que \(F\) no aparece en el lado izquierdo de ninguna dependencia funcional. Por lo tanto, no puede determinar ningún otro atributo y no es necesario incluirlo en ninguna llave candidata.
+	
+	Para asignar la llave, veamos las cerraduras:
+	\begin{align*}
+		\{A\}^+ &= \{ABCDFGE\} \\
+		\{E\}^+ &= \{EABCDFG\} \\
+		\{G\}^+ &= \{GEABCDF\} \\
+		\{CD\}^+ &= \{CDFGEAB\} \\
+		\{BC\}^+ &= \{BCDFGEA\} \\
+		\{B\}^+ &= \{BD\} \\
+		\{C\}^+ &= \{C\} \\
+		\{D\}^+ &= \{D\}
+	\end{align*}
+	$A$ es una llave para $R$ y entonces tomaremos a esta llave como llave candidata. 
+	
+	Además, $E$, $G$, $CD$ y $BC$ también son llaves candidatas.
+	
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Indica las violaciones a 3NF que encuentres en F.}
+	
+	\begin{itemize}
+		\item $A \rightarrow B$ no es violación 
+		\item $CD \rightarrow FG$ no es violación 
+		\item $G \rightarrow E$ no es violación 
+		\item $B \rightarrow D$ no es violación 
+		\item $A \rightarrow C$ no es violación 
+		\item $E \rightarrow A$ no es violación 
+	\end{itemize}
+	
+	No existen violaciones a 3NF, por lo que $R$ ya se encuentra en 3NF.
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Encuentra el conjunto mínimo de dependencias funcionales equivalente a F.}
+	
+	\begin{itemize}
+		
+		\item \textbf{Regla de la unión.}
+		
+		Aplicamos la regla de la unión en $A \rightarrow B$ con $A \rightarrow C$:
+		\[
+		F = \{A \rightarrow BC,\; CD \rightarrow FG,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}
+		\]
+		
+		\item \textbf{Superfluos del lado izquierdo.}
+		
+		$CD \rightarrow FG$
+		
+		?`C es superfluo? Si lo fuera $\Rightarrow$ $D \rightarrow FG$ $\Rightarrow$ $\{D\}^+ = \{D\}$ ?`Aparecen F y G? No
+		
+		$\therefore$ C no es superfluo.
+		
+		?`D es superfluo? Si lo fuera $\Rightarrow$ $C \rightarrow FG$ $\Rightarrow$ $\{C\}^+ = \{C\}$ ?`Aparecen F y G? No
+		
+		$\therefore$ D no es superfluo.
+		
+		No existen superfluos por la izquierda.
+		
+		\item \textbf{Superfluos del lado derecho.}
+		
+		$A \rightarrow BC$
+		
+		?`B es superfluo? Si lo fuera $\Rightarrow$ $A \rightarrow C$ $\Rightarrow$ $F' = \{A \rightarrow C,\; CD \rightarrow FG,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}$ $\Rightarrow$ $\{A\}^+ = \{AC\}$ ?`Aparece B? No
+		
+		$\therefore$ B no es superfluo.
+		
+		?`C es superfluo? Si lo fuera $\Rightarrow$ $A \rightarrow B$ $\Rightarrow$ $F' = \{A \rightarrow B,\; CD \rightarrow FG,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}$ $\Rightarrow$ $\{A\}^+ = \{ABD\}$ ?`Aparece C? No
+		
+		$\therefore$ C no es superfluo.
+		
+		$CD \rightarrow FG$
+		
+		?`F es superfluo? Si lo fuera $\Rightarrow$ $CD \rightarrow G$ $\Rightarrow$ $F' = \{A \rightarrow BC,\; CD \rightarrow G,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}$ $\Rightarrow$ $\{CD\}^+ = \{CDGEAB\}$ ?`Aparece F? No
+		
+		$\therefore$ F no es superfluo.
+		
+		?`G es superfluo? Si lo fuera $\Rightarrow$ $CD \rightarrow F$ $\Rightarrow$ $F' = \{A \rightarrow BC,\; CD \rightarrow F,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}$ $\Rightarrow$ $\{CD\}^+ = \{CDF\}$ ?`Aparece G? No
+		
+		$\therefore$ G no es superfluo.
+		
+		($G \rightarrow E$, $B \rightarrow D$ y $E \rightarrow A$ ya tienen un único atributo en el lado derecho, por lo que no tienen superfluos por la derecha).
+		
+	\end{itemize}
+	
+	Como ya no hubo cambios en la pasada, ninguna dependencia es redundante:
+	\[
+	F_{\min} = \{A \rightarrow BC,\; CD \rightarrow FG,\; G \rightarrow E,\; B \rightarrow D,\; E \rightarrow A\}
+	\]
+	
+	%=========================================================================================================================================================================================================================================
+	
+	\item \textbf{Normaliza de acuerdo con la 3NF. Indica claramente las relaciones resultantes y en cada esquema, las dependencias funcionales que se cumplen.}
+	
+	\begin{itemize}
+		\item $R_1(A, B, C)$ con $\{A \rightarrow BC, BC \rightarrow A\}$
+		\item $R_2(B, D)$ con $\{B \rightarrow D\}$
+		\item $R_3(C, D, F, G)$ con $\{CD \rightarrow FG, G \rightarrow CDF\}$
+		\item $R_4(G, E)$ con $\{G \rightarrow E, E \rightarrow G\}$
+		\item $R_5(E, A)$ con $\{E \rightarrow A, A \rightarrow E\}$
+	\end{itemize}
+	
 \end{itemize}
