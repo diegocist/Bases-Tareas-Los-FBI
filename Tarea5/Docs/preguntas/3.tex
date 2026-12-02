@@ -1,5 +1,5 @@
 \section*{3. Considera la relación y suposiciones del PDF.}
-\addcontentsline{toc}{section}{Ejercicio 3}
+\addcontentsline{toc}{section}{3.}
 \subsection*{a. Determinar todas las dependencias funcionales de la relación \textit{Orden}.}
 \addcontentsline{toc}{subsection}{a.}
 Primero, a partir de la deducción de consideraciones de diseño en la base de datos:
@@ -15,10 +15,7 @@ Primero, a partir de la deducción de consideraciones de diseño en la base de d
 \end{itemize}
 Después, a partir de las suposiciones incluidas en el PDF:
 \begin{itemize}
-	\item Dado que el valor del impuesto al valor agregado varía según el producto y las propiedades de los productos no cambian con el tiempo, el identificador del producto determina su \textit{IVA}:
-	\begin{center}
-		\textit{\{ID\_Producto\} $\rightarrow$ \{IVA\}}
-	\end{center}
+	\item Ya que no se incluye un atributo que defina el tipo de producto que se compra, el atributo \textit{IVA} no queda definido por un único atributo.
 	\item \textit{Total\_Bruto} es un atributo derivado:
 	\begin{center}
 		\textit{\{Total\_Neto, IVA\} $\rightarrow$ \{Total\_Bruto\}}
@@ -32,9 +29,9 @@ Después, a partir de las suposiciones incluidas en el PDF:
 		\textit{\{ID\_Cliente, ID\_Producto, Fecha\_Pedido\} $\rightarrow$ \{Cantidad\_Articulos\}}
 	\end{center}
 \end{itemize}
-Así, aplicando la regla de la unión en \textit{ID\_Producto}, se tiene que las dependencias funcionales de la relación son:
+Así, se tiene que las dependencias funcionales de la relación son:
 \begin{enumerate}[nosep]
-	\item \textit{\{ID\_Producto\} $\rightarrow$ \{Nombre\_Producto, Precio\_Articulo, IVA\}}
+	\item \textit{\{ID\_Producto\} $\rightarrow$ \{Nombre\_Producto, Precio\_Articulo\}}
 	\item \textit{\{ID\_Cliente\} $\rightarrow$ \{Nombre\_Cliente\}}
 	\item \textit{\{Total\_Neto, IVA\} $\rightarrow$ \{Total\_Bruto\}}
 	\item \textit{\{Precio\_Articulo, Cantidad\_Articulos\} $\rightarrow$ \{Total\_Neto\}}
@@ -51,27 +48,29 @@ Se aplica el algoritmo basado en la cerradura de atributos para hallar las llave
 		\begin{tabular}{c|c|c}
 			\textbf{Solo izquierda} & \textbf{Solo derecha} & \textbf{Ambos lados}
 			\\ \hline
-			\textit{ID\_Producto }   & \textit{Nombre\_Producto}  & \textit{IVA}
+			\textit{ID\_Producto }   & \textit{Nombre\_Producto}  & \textit{Total\_Neto}
 			\\
-			\textit{ID\_Cliente  }   & \textit{Nombre\_Cliente }  & \textit{Total\_Neto}
+			\textit{ID\_Cliente  }   & \textit{Nombre\_Cliente }  & \textit{Precio\_Articulo}
 			\\
-			\textit{Fecha\_Pedido}   & \textit{Total\_Bruto    }  & \textit{Precio\_Articulo}
+			\textit{IVA          }   & \textit{Total\_Bruto    }  & \textit{Cantidad\_Articulos}
 			\\
-			\textit{             }   & \textit{                }  & \textit{Cantidad\_Articulos}
+			\textit{Fecha\_Pedido}   & \textit{                }  &
+			
 		\end{tabular}
 	\end{center}
 	\item Después, se calcula la cerradura de los atributos que aparecen solo en el lado izquierdo de las dependencias:
 	\begin{center}
 		\begin{tabular}{l|l}
-			\textit{$\{$ID\_Producto, ID\_Cliente, Fecha\_Pedido$\}+$}
-			\\ \textit{$=\{$ID\_Producto, Nombre\_Producto, Precio\_Articulo, IVA$\}$} & por 1era DF
-			\\$\ \ \ $ \textit{$\cup\ \{$ID\_Cliente, Nombre\_Cliente$\}$}       & por 2nda DF            
+			\textit{$\{$ID\_Producto,ID\_Cliente,IVA,Fecha\_Pedido$\}+$}
+			\\ \textit{$=\{$ID\_Producto,Nombre\_Producto,Precio\_Articulo$\}$} & por 1era DF
+			\\$\ \ \ $ \textit{$\cup\ \{$ID\_Cliente,Nombre\_Cliente$\}$}       & por 2nda DF            
+			\\$\ \ \ $ \textit{$\cup\ \{$IVA$\}$}                               
 			\\$\ \ \ $ \textit{$\cup\ \{$Fecha\_Pedido$\}$}
 			\\$\ \ \ $ \textit{$\cup\ \{$Cantidad\_Articulos$\}$}              & por 5ta DF
 			\\$\ \ \ $ \textit{$\cup\ \{$Total\_Neto$\}$}                      & por 4ta DF
 			\\$\ \ \ $ \textit{$\cup\ \{$Total\_Bruto$\}$}                     & por 3era DF
 		\end{tabular}
 	\end{center}
-	Así, como la cerradura abarca todos los atributos de la relación (y ningún subconjunto propio puede determinarla, ya que ninguno de estos tres atributos aparece del lado derecho de alguna DF), se tiene que \textit{\{ID\_Producto, ID\_Cliente, Fecha\_Pedido\}} es la única candidata a llave en \textit{Orden}.
+	Así, como la cerradura abarca todos los atributos de la relación, entonces se tiene que \textit{\{ID\_Producto,ID\_Cliente,IVA,Fecha\_Pedido\}} es la única candidata a llave en \textit{Orden}.
 \end{enumerate}
 $\blacksquare$
